@@ -157,5 +157,8 @@
   "Copy conversion ratio": "Copiar relación de conversión",
   "Edit X register": "Editar registro X",
   "Notification": "Notificación",
-  "Notifications ({hotkey})": "Notificaciones ({hotkey})"
+  "Notifications ({hotkey})": "Notificaciones ({hotkey})",
+  "Copied": "Copiado",
+  "Pasted": "Pegado",
+  "Units swapped": "Unidades intercambiadas"
 }

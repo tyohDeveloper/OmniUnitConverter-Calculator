@@ -28,6 +28,7 @@ import type { UnitCategory } from '@/lib/units/unitCategory';
 import { Temporal } from '@/lib/temporal/temporal';
 
 import { CATEGORY_GROUPS } from '../categoryGroups';
+import { copyText } from '@/components/unit-converter/hooks/announcer';
 
 interface UnitConverterAppProps {
   helpOpen: boolean;
@@ -191,7 +192,7 @@ export default function UnitConverterApp({ helpOpen, setHelpOpen, sourcesOpen, s
       // numeric formatForClipboard path. Skip when null (no result yet).
       if (activeTab === 'converter' && CATEGORY_FAMILIES[activeCategory] === 'SYMBOLIC') {
         if (symbolicResult !== null) {
-          navigator.clipboard.writeText(symbolicResult);
+          copyText(symbolicResult);
           flash.copyResult[1]();
           e.preventDefault();
         }
@@ -201,14 +202,14 @@ export default function UnitConverterApp({ helpOpen, setHelpOpen, sourcesOpen, s
       if (activeTab === 'converter' && result !== null && toUnitData) {
         const unitSymbol = toUnitData.symbol || '';
         const prefixSymbol = (toUnitData.allowPrefixes && toPrefixData?.id !== 'none') ? toPrefixData.symbol : '';
-        navigator.clipboard.writeText(`${formatForClipboard(result, precision)} ${prefixSymbol}${unitSymbol}`);
+        copyText(`${formatForClipboard(result, precision)} ${prefixSymbol}${unitSymbol}`);
         flash.copyResult[1]();
         e.preventDefault();
         return;
       }
 
       if (activeTab === 'custom' && directValue) {
-        navigator.clipboard.writeText(directValue);
+        copyText(directValue);
         e.preventDefault();
       }
     };

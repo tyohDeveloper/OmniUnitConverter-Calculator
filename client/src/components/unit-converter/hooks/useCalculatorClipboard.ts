@@ -4,6 +4,7 @@ import { formatDimensions } from '@/lib/unit-symbols/formatDimensions';
 import { formatCalcValueDisplay } from '@/lib/calculator/formatCalcValueDisplay';
 import { fixPrecision } from '@/lib/calculator/fixPrecision';
 import { cleanNumber } from '@/lib/calculator/cleanNumber';
+import { copyText } from './announcer';
 
 // §1.6: unitSymbol + displayValue come from formatCalcValueDisplay
 // (which routes through siToDisplay, so temperature offsets, inverse
@@ -31,7 +32,7 @@ interface UseCalculatorClipboardArgs {
 }
 
 function writeClipboardText(value: string, unit: string): void {
-  navigator.clipboard.writeText(unit ? `${value} ${unit}` : value);
+  copyText(unit ? `${value} ${unit}` : value);
 }
 
 function doCopyCalcField(

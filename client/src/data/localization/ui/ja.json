@@ -157,5 +157,8 @@
   "Copy conversion ratio": "換算比をコピー",
   "Edit X register": "Xレジスタを編集",
   "Notification": "通知",
-  "Notifications ({hotkey})": "通知 ({hotkey})"
+  "Notifications ({hotkey})": "通知 ({hotkey})",
+  "Copied": "コピーしました",
+  "Pasted": "貼り付けました",
+  "Units swapped": "単位を入れ替えました"
 }

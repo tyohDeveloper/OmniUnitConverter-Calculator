@@ -208,6 +208,11 @@
       "enforcement": "automated"
     },
     {
+      "requirement": "AX-2 results and actions announced through one polite live region after input settles (#54)",
+      "command": "npm run test:e2e -- tests/e2e/announcements.e2e.ts",
+      "enforcement": "automated"
+    },
+    {
       "requirement": "AX-8 screen-reader passes (pairs in README; checklist docs/accessibility/screen-reader-pass.md; one receipt per release tier in docs/accessibility/passes/)",
       "command": null,
       "enforcement": "manual-review"

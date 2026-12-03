@@ -12,6 +12,7 @@ import { dimensionsToExponents } from '@/lib/units/dimensionsToExponents';
 import type { CalcValue } from '@/lib/units/calcValue';
 import { PASTE_RESET_TIMEOUT_MS } from '../constants';
 import type { PasteStatus, PendingPasteUnit } from '../state/uiPrefsReducer';
+import { announce, copyText } from './announcer';
 
 // EXCEPTION [architecture-standards §3.2]: type-and-function co-location.
 // The hook returns a stable public surface; its types live here.
@@ -172,7 +173,7 @@ function copyResultImpl(i: UseConverterClipboardInput): CopyResultOutcome | null
   // "no push" semantics explicit at the source.
   if (CATEGORY_FAMILIES[i.activeCategory] === 'SYMBOLIC') {
     if (i.symbolicResult === null) return null;
-    navigator.clipboard.writeText(i.symbolicResult);
+    copyText(i.symbolicResult);
     i.triggerFlashCopyResult();
     return null;
   }
@@ -183,7 +184,7 @@ function copyResultImpl(i: UseConverterClipboardInput): CopyResultOutcome | null
   if (!catData || !toUnitData || !fromUnitData) return null;
   const toPrefixData = PREFIXES.find(p => p.id === i.toPrefix) || PREFIXES.find(p => p.id === 'none') || PREFIXES[0];
   const text = renderCopyResultText({ i, toUnitData, toPrefixData });
-  navigator.clipboard.writeText(text);
+  copyText(text);
   i.triggerFlashCopyResult();
   return buildCopyResultOutcome({ i, toUnitData, toPrefixData });
 }
@@ -255,14 +256,14 @@ function copyFromBaseFactorImpl(i: UseConverterClipboardInput): void {
   const u = catData?.units.find(u => u.id === i.fromUnit);
   const p = PREFIXES.find(p => p.id === i.fromPrefix) || PREFIXES.find(p => p.id === 'none') || PREFIXES[0];
   if (!u) return;
-  navigator.clipboard.writeText((u.factor * prefixPowerFactor(p.factor, u.prefixPower)).toString());
+  copyText((u.factor * prefixPowerFactor(p.factor, u.prefixPower)).toString());
   i.triggerFlashFromBaseFactor();
 }
 
 function copyFromSIBaseImpl(i: UseConverterClipboardInput): void {
   const siBaseUnits = formatDimensions(i.getCategoryDimensions(i.activeCategory));
   if (!siBaseUnits) return;
-  navigator.clipboard.writeText(siBaseUnits);
+  copyText(siBaseUnits);
   i.triggerFlashFromSIBase();
 }
 
@@ -271,14 +272,14 @@ function copyToBaseFactorImpl(i: UseConverterClipboardInput): void {
   const u = catData?.units.find(u => u.id === i.toUnit);
   const p = PREFIXES.find(p => p.id === i.toPrefix) || PREFIXES.find(p => p.id === 'none') || PREFIXES[0];
   if (!u) return;
-  navigator.clipboard.writeText((u.factor * prefixPowerFactor(p.factor, u.prefixPower)).toString());
+  copyText((u.factor * prefixPowerFactor(p.factor, u.prefixPower)).toString());
   i.triggerFlashToBaseFactor();
 }
 
 function copyToSIBaseImpl(i: UseConverterClipboardInput): void {
   const siBaseUnits = formatDimensions(i.getCategoryDimensions(i.activeCategory));
   if (!siBaseUnits) return;
-  navigator.clipboard.writeText(siBaseUnits);
+  copyText(siBaseUnits);
   i.triggerFlashToSIBase();
 }
 
@@ -294,7 +295,7 @@ function copyConversionRatioImpl(i: UseConverterClipboardInput): void {
   const ratio = convert(1, i.fromUnit, i.toUnit, i.activeCategory,
     fromU.allowPrefixes ? prefixPowerFactor(fromP.factor, fromU.prefixPower) : 1,
     toU.allowPrefixes ? prefixPowerFactor(toP.factor, toU.prefixPower) : 1);
-  navigator.clipboard.writeText(`1 ${fromPS}${fromU.symbol} = ${i.formatForClipboard(ratio, i.precision)} ${toPS}${toU.symbol}`);
+  copyText(`1 ${fromPS}${fromU.symbol} = ${i.formatForClipboard(ratio, i.precision)} ${toPS}${toU.symbol}`);
   i.triggerFlashConversionRatio();
 }
 
@@ -303,12 +304,15 @@ async function smartPasteConverterImpl(
 ): Promise<PasteStatus | 'ok'> {
   try {
     const text = await navigator.clipboard.readText();
-    if (!text) return 'unrecognised';
-    const parsed = parseUnitText(text);
-    if (applyParsedToConverter({ i, parsed })) return 'ok';
-    if (applyDimensionsToConverter({ i, parsed })) return 'ok';
+    const parsed = text ? parseUnitText(text) : null;
+    if (parsed && (applyParsedToConverter({ i, parsed }) || applyDimensionsToConverter({ i, parsed }))) {
+      announce({ key: 'Pasted', text });
+      return 'ok';
+    }
+    announce({ key: 'Not recognised' });
     return 'unrecognised';
   } catch {
+    announce({ key: 'Unavailable' });
     return 'unavailable';
   }
 }
@@ -352,6 +356,7 @@ async function smartPasteCustomImpl(i: UseConverterClipboardInput): Promise<void
     const text = await navigator.clipboard.readText();
     if (!text) { failCustomPaste(i, 'unrecognised'); return; }
     const parsed = parseUnitText(text);
+    announce({ key: 'Pasted', text });
     if (applyParsedToCustom({ i, parsed })) return;
     if (applyDimensionsToCustom({ i, parsed })) return;
     applyRawToDirectPane({ i, parsed });
@@ -405,6 +410,7 @@ function applyRawToDirectPane(a: {
 
 function failCustomPaste(i: UseConverterClipboardInput, status: PasteStatus): void {
   i.setCustomPasteStatus(status);
+  announce({ key: status === 'unavailable' ? 'Unavailable' : 'Not recognised' });
   if (i.customPasteTimerRef.current) clearTimeout(i.customPasteTimerRef.current);
   i.customPasteTimerRef.current = setTimeout(
     () => i.setCustomPasteStatus('idle'), PASTE_RESET_TIMEOUT_MS,

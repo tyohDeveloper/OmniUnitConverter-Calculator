@@ -157,5 +157,8 @@
   "Copy conversion ratio": "Копировать коэффициент пересчёта",
   "Edit X register": "Изменить регистр X",
   "Notification": "Уведомление",
-  "Notifications ({hotkey})": "Уведомления ({hotkey})"
+  "Notifications ({hotkey})": "Уведомления ({hotkey})",
+  "Copied": "Скопировано",
+  "Pasted": "Вставлено",
+  "Units swapped": "Единицы поменяны местами"
 }

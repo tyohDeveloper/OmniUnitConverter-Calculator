@@ -3,6 +3,7 @@ import type { CalcValue } from '@/lib/units/calcValue';
 import type { DimensionalFormula } from '@/lib/units/dimensionalFormula';
 import type { SIRepresentation } from '@/lib/si-representations/siRepresentation';
 import { buildRpnEntryFromText } from '@/lib/calculator/buildRpnEntryFromText';
+import { announce } from './announcer';
 
 interface UseCalculatorRpnPasteArgs {
   saveRpnStackForUndo: () => void;
@@ -27,6 +28,7 @@ async function doPasteToRpnStack(args: UseCalculatorRpnPasteArgs): Promise<void>
     args.setRpnStack(prev => { const ns = [...prev]; ns[0] = prev[1]; ns[1] = prev[2]; ns[2] = prev[3]; ns[3] = newEntry; return ns; });
     args.setRpnResultPrefixRaw(autoPrefix);
     args.setRpnSelectedAlternativeRaw(autoAlt);
+    announce({ key: 'Pasted', text });
   } catch (err) {
     console.error('Failed to read clipboard:', err);
   }

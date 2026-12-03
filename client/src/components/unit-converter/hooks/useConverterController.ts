@@ -16,6 +16,7 @@ import { useUiPrefsState } from './useUiPrefsState';
 import { useConverterClipboard } from './useConverterClipboard';
 import { useConverterPushToCalculator } from './useConverterPushToCalculator';
 import * as converterActions from '../state/actions/converterActions';
+import { announce } from './announcer';
 
 // Council-03: local CATEGORY_DIMENSION_MAP replaced by the canonical
 // CATEGORY_DIMENSIONS catalog in lib/units/categoryDimensions.ts.
@@ -149,6 +150,7 @@ export function useConverterController(): UseConverterControllerReturn {
 
   const swapUnits = useCallback(() => {
     dispatch({ domain: 'converter', ...converterActions.swapUnits() });
+    announce({ key: 'Units swapped' });
   }, [dispatch]);
 
   // Input-domain handlers (change, blur, keydown, reformat, placeholder)
