@@ -25,6 +25,7 @@ import { useConverterController } from '@/components/unit-converter/hooks/useCon
 import { useCalculatorController } from '@/components/unit-converter/hooks/useCalculatorController';
 import { PREFIXES } from '@/lib/units/prefixes';
 import type { UnitCategory } from '@/lib/units/unitCategory';
+import { Temporal } from '@/lib/temporal/temporal';
 
 import { CATEGORY_GROUPS } from '../categoryGroups';
 
@@ -234,7 +235,7 @@ export default function UnitConverterApp({ helpOpen, setHelpOpen, sourcesOpen, s
                     key={cat.id}
                     onClick={() => {
                       setActiveCategory(cat.id as UnitCategory);
-                      setInputValue(defaultInputValueForCategory(cat.id as UnitCategory));
+                      setInputValue(defaultInputValueForCategory(cat.id as UnitCategory, Temporal.Now.zonedDateTimeISO()));
                     }}
                     disabled={activeTab !== 'converter'}
                     data-testid={`display-category-${cat.id}`}

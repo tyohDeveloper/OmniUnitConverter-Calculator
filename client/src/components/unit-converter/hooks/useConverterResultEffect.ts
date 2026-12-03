@@ -3,6 +3,7 @@ import type { UnitCategory } from '@/lib/units/unitCategory';
 import type { SupportedLanguage } from '@/lib/localization';
 import { computeConversion } from '@/lib/calculator/computeConversion';
 import { computeSymbolicConversion } from '@/lib/calculator/computeSymbolicConversion';
+import { Temporal } from '@/lib/temporal/temporal';
 import { CATEGORY_FAMILIES } from '@/lib/units/categoryFamilies';
 
 interface UseConverterResultEffectArgs {
@@ -49,6 +50,7 @@ function runSymbolicBranch(a: UseConverterResultEffectArgs): void {
   a.setSymbolicResult(computeSymbolicConversion({
     value: a.inputValue, fromUnit: a.fromUnit, toUnit: a.toUnit,
     activeCategory: a.activeCategory, language: a.language,
+    now: Temporal.Now.zonedDateTimeISO(),
   }));
 }
 
