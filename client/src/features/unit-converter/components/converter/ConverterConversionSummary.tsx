@@ -96,7 +96,6 @@ export function ConverterConversionSummary({
         variant="ghost"
         size="sm"
         onClick={() => { copyResult(); refocusInput(); }}
-        onBlur={refocusInput}
         className="text-xs hover:text-accent gap-2 border !border-border/30"
       >
         <Copy className="w-3 h-3" aria-hidden="true" />
