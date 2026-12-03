@@ -1,6 +1,6 @@
 # Standards Exceptions
 
-Policy: `tyohDeveloper/engineering-standards` release 1.2.1.0. Rule C-27: every departure has a rule, reason, owner and review date. Review dates are checked at each architecture review; an expired entry is a finding.
+Policy: `tyohDeveloper/engineering-standards` release 1.3.0.0. Rule C-27: every departure has a rule, reason, owner and review date. Review dates are checked at each architecture review; an expired entry is a finding.
 
 | ID | Rule | Gap | Reason | Owner | Review by |
 |---|---|---|---|---|---|

@@ -1,12 +1,12 @@
 # Adopted Coding Standards
 
-> **Source of truth.** `tyohDeveloper/engineering-standards`, release `1.2.1.0` (tag `standards-1.2.1.0`, commit `2152a128c06e7652583e2178fbd4fe0b48e97713`). If this copy and the tagged release disagree, the release wins. Do not amend this file to propose a standards change; open a proposal in the hub.
+> **Source of truth.** `tyohDeveloper/engineering-standards`, release `1.3.0.0` (tag `standards-1.3.0.0`, commit `deaa481e1bc422a91c4baf05472420ee1eaa8469`). If this copy and the tagged release disagree, the release wins. Do not amend this file to propose a standards change; open a proposal in the hub.
 
 Adoption record: [`STANDARDS-ADOPTION.json`](../STANDARDS-ADOPTION.json). Exceptions: [`EXCEPTIONS.md`](EXCEPTIONS.md). Predecessor policy (v2.2 portable edition, superseded): [`standards/portable-v2.2.md`](standards/portable-v2.2.md), retained unchanged for history.
 
 ## Retrieval step
 
-The complete applicable policy is the following documents at tag `standards-1.2.1.0`. Agents and reviewers load them from the hub; this repository does not carry a copy.
+The complete applicable policy is the following documents at tag `standards-1.3.0.0`. Agents and reviewers load them from the hub; this repository does not carry a copy.
 
 | Document | Governs here |
 |---|---|
@@ -19,6 +19,7 @@ The complete applicable policy is the following documents at tag `standards-1.2.
 | `standards/views-and-accessibility.md` | VW-1 to VW-6, AX-1 to AX-10 (WCAG 2.2 AA) |
 | `standards/components/compute.md`, `llm-services.md`, `memory-unsafe-code.md` | Not applicable: no compute components (CK-1), no `LanguageModel` port, no memory-unsafe code |
 | `reviews/architecture-review.md`, `reviews/standards-compliance-review.md` | Review procedures |
+| `governance/adoption.md` | How this record is kept and checked in CI (ADR-0006) |
 
 ## Application mapping
 
