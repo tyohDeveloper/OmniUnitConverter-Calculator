@@ -213,6 +213,11 @@
       "enforcement": "automated"
     },
     {
+      "requirement": "AX-2 value fields named by their labels; select names include the selected value; selected category and toggle states exposed (#55)",
+      "command": "npm run test:e2e -- tests/e2e/names-values-states.e2e.ts",
+      "enforcement": "automated"
+    },
+    {
       "requirement": "AX-8 screen-reader passes (pairs in README; checklist docs/accessibility/screen-reader-pass.md; one receipt per release tier in docs/accessibility/passes/)",
       "command": null,
       "enforcement": "manual-review"
