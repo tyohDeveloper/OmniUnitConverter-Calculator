@@ -160,5 +160,6 @@
   "Notifications ({hotkey})": "通知 ({hotkey})",
   "Copied": "已复制",
   "Pasted": "已粘贴",
-  "Units swapped": "已交换单位"
+  "Units swapped": "已交换单位",
+  "Categories": "类别"
 }

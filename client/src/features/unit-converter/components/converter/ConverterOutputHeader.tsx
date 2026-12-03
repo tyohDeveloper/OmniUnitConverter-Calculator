@@ -60,6 +60,7 @@ export function ConverterOutputHeader({ controller }: ConverterOutputHeaderProps
             variant={comparisonMode ? 'default' : 'ghost'}
             size="sm"
             onClick={() => setComparisonMode(!comparisonMode)}
+            aria-pressed={comparisonMode}
             className={`h-6 px-2 text-[10px] font-mono uppercase ${comparisonMode ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground border !border-border/30'}`}
             data-testid="button-comparison-mode"
           >

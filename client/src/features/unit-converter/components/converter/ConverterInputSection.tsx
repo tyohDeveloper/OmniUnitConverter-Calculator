@@ -51,12 +51,13 @@ export function ConverterInputSection({ controller, flash, categoryData, filtere
 
   return (
     <div className="grid gap-2">
-      <Label className="text-xs font-mono uppercase text-muted-foreground">{t('From')}</Label>
+      <Label htmlFor="converter-from-value" className="text-xs font-mono uppercase text-muted-foreground">{t('From')}</Label>
       <div className="flex flex-col gap-2">
         {/* Row 1: Input, Prefix, Unit Selector */}
         <div className="flex gap-2">
           <Input
             ref={inputRef}
+            id="converter-from-value"
             type="text"
             inputMode={isSymbolic ? 'text' : 'decimal'}
             value={inputValue}
@@ -111,7 +112,7 @@ export function ConverterInputSection({ controller, flash, categoryData, filtere
                         <span className="font-bold">{u.symbol}</span>
                       ) : (
                         <>
-                          <span className="font-bold me-2">{u.symbol}</span>
+                          <span className="font-bold me-2">{u.symbol}</span>{' '}
                           <span className="opacity-70">{translateUnitName(u.name)}</span>
                         </>
                       )}

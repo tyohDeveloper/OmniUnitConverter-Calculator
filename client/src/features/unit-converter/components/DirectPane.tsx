@@ -95,9 +95,10 @@ export function DirectPane({
         {/* Top row: Value input, Result display, and buttons */}
         <div className="flex items-end gap-4">
           <div className="flex flex-col gap-2">
-            <Label className="text-xs font-mono uppercase text-muted-foreground">{t('Value')}</Label>
+            <Label htmlFor="custom-value" className="text-xs font-mono uppercase text-muted-foreground">{t('Value')}</Label>
             <Input
               ref={customValueInputRef}
+              id="custom-value"
               type="text"
               inputMode="text"
               value={directValue}
@@ -204,6 +205,7 @@ export function DirectPane({
                     <button
                       key={exp}
                       onClick={() => setDirectExponents({ ...directExponents, [unit]: exp })}
+                      aria-pressed={isSelected}
                       className={`w-12 h-7 text-xs font-mono border transition-all text-center shrink-0 ${
                         isSelected
                           ? 'bg-accent text-accent-foreground border-accent'

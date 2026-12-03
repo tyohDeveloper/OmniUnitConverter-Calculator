@@ -160,5 +160,6 @@
   "Notifications ({hotkey})": "알림 ({hotkey})",
   "Copied": "복사됨",
   "Pasted": "붙여넣음",
-  "Units swapped": "단위를 바꿈"
+  "Units swapped": "단위를 바꿈",
+  "Categories": "범주"
 }

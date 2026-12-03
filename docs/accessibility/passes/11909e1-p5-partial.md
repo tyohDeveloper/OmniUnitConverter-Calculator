@@ -46,14 +46,14 @@ What passed:
 
 | ID | Flow | Problem | Disposition |
 |---|---|---|---|
-| F-1 | 3, 6 | The From value field and the Custom value field have no accessible name. Orca says only "entry". The visible "FROM" and "VALUE" labels are not associated with the inputs. | open: #55 |
-| F-2 | 1 | The category navigation landmark has no name, while the second one is "Main tabs". | open (minor): #55 |
-| F-3 | 2 | The selected category is not exposed: no `aria-current` or pressed state. Choosing a category announces nothing, though the view changes. | open: #55 |
+| F-1 | 3, 6 | The From value field and the Custom value field have no accessible name. Orca says only "entry". The visible "FROM" and "VALUE" labels are not associated with the inputs. | fixed: #55 (rechecked with Orca: "FROM entry") |
+| F-2 | 1 | The category navigation landmark has no name, while the second one is "Main tabs". | fixed: #55 (rechecked with Orca: "navigation Categories") |
+| F-3 | 2 | The selected category is not exposed: no `aria-current` or pressed state. Choosing a category announces nothing, though the view changes. | fixed: #55 (rechecked with Orca: "Length button (Current item)"; choosing Mass says "Result: 1 kg, Kilogram") |
 | F-4 | 1, 3 | The skip link targets `main`, which starts with the 76 category buttons, so reaching the converter takes about 80 Tabs. Orca's form-field key reaches it at once. | open: #56 |
 | F-5 | 3, 4, 11 | The conversion result is never announced. Each change updates the visible result and the `role="status"` region together, and Orca drops the status update as a duplicate ("Ignoring … due to multiple instances in short time"). This happens on a single keystroke too. | fixed: #54 (rechecked with Orca: "Result: 12 m, Metre") |
-| F-6 | 3, 5 | The unit, prefix and precision combo boxes say only their name ("Unit combo box"), not the selected value; Where Am I says "Unit". The `aria-label` replaces the visible value. Option lists announce "List with 1 item" whatever their length. | open: #55 |
+| F-6 | 3, 5 | The unit, prefix and precision combo boxes say only their name ("Unit combo box"), not the selected value; Where Am I says "Unit". The `aria-label` replaces the visible value. Option lists announce "List with 1 item" whatever their length. | fixed in part: #55 (rechecked with Orca: "Unit m Metre combo box", Where Am I "Unit m Metre"). The item count is still wrong: Firefox exposes the Radix viewport as a section inside the listbox. |
 | F-7 | 4, 11 | Swap, the copy buttons and Smart Paste give no spoken result. | fixed: #54 (swap rechecked with Orca: "Units swapped") |
-| F-8 | 5, 6 | Toggle buttons do not expose a pressed state: Compare All and the Custom pane's exponent buttons. | open: #55 |
+| F-8 | 5, 6 | Toggle buttons do not expose a pressed state: Compare All and the Custom pane's exponent buttons. | fixed: #55 (`aria-pressed`, checked in e2e) |
 | F-9 | 5 | Choosing an option, or pressing Escape in any converter select, moves focus to the From field (`refocusInput`), so the user loses their place. | open: #56 |
 | F-10 | 7 | The X register reads as "Edit X register button" without its value. Y, Z and T are not read, and pushes and operations (for example 3 ENTER 3 +ᵤ = 6) announce nothing. | open (blocker for the RPN flow): #57 |
 | F-11 | 10 | After switching to `ar` at runtime, Orca spoke the Arabic labels with the English voice (`lang: en`), although the app sets `<html lang>`. The cause is unconfirmed: Firefox or Orca may not pick up a runtime `lang` change, and the language is not kept across a reload, so a fresh load could not be checked. | deferred (voice, low priority): #58 |
