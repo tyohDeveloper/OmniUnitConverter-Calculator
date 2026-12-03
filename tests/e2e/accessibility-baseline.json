@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "description": "AX-7 baseline: axe-core violations present at adoption of engineering-standards 1.2.0.0, named by docs/EXCEPTIONS.md (E-12, E-13). tests/e2e/accessibility.e2e.ts fails on any violation not listed here, on a listed violation that no longer occurs, and on an entry past its expiry.",
+  "entries": [
+    {
+      "tab": "tab-converter",
+      "rule": "label-content-name-mismatch",
+      "target": ".grid.gap-2 > .flex-col.gap-2 > .gap-2:nth-child(2) > .rounded.bg-muted\\/20[aria-label=\"Copy base factor\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Copy and result buttons carry an aria-label that does not contain their visible text (WCAG 2.2 SC 2.5.3); pending label changes. Exception E-13."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "label-content-name-mismatch",
+      "target": ".grid.gap-2 > .flex-col.gap-2 > .gap-2:nth-child(2) > .min-w-0.rounded[aria-label=\"Copy SI base units\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Copy and result buttons carry an aria-label that does not contain their visible text (WCAG 2.2 SC 2.5.3); pending label changes. Exception E-13."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "label-content-name-mismatch",
+      "target": ".justify-start",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Copy and result buttons carry an aria-label that does not contain their visible text (WCAG 2.2 SC 2.5.3); pending label changes. Exception E-13."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "label-content-name-mismatch",
+      "target": ".gap-4.grid > .flex-col.gap-2 > .gap-2:nth-child(2) > .rounded.bg-muted\\/20[aria-label=\"Copy base factor\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Copy and result buttons carry an aria-label that does not contain their visible text (WCAG 2.2 SC 2.5.3); pending label changes. Exception E-13."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "label-content-name-mismatch",
+      "target": ".gap-4.grid > .flex-col.gap-2 > .gap-2:nth-child(2) > .min-w-0.rounded[aria-label=\"Copy SI base units\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Copy and result buttons carry an aria-label that does not contain their visible text (WCAG 2.2 SC 2.5.3); pending label changes. Exception E-13."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "label-content-name-mismatch",
+      "target": ".p-2",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Copy and result buttons carry an aria-label that does not contain their visible text (WCAG 2.2 SC 2.5.3); pending label changes. Exception E-13."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": ".text-accent",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-mass\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-time\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-current\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-temperature\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-amount\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-intensity\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-area\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-volume\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-speed\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-acceleration\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-force\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-pressure\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-energy\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-power\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-torque\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-flow\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-density\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-viscosity\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-category-id=\"kinematic_viscosity\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-category-id=\"surface_tension\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-frequency\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-category-id=\"angular_velocity\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-momentum\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-category-id=\"angular_momentum\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-category-id=\"thermal_conductivity\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-specific_heat\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-entropy\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-converter",
+      "rule": "target-size",
+      "target": "button[data-testid=\"display-category-concentration\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Category navigation buttons are under 24 by 24 CSS px without spacing (WCAG 2.2 SC 2.5.8); pending a navigation layout change. Exception E-12."
+    },
+    {
+      "tab": "tab-custom",
+      "rule": "label-content-name-mismatch",
+      "target": "button[data-testid=\"custom-display-result\"]",
+      "owner": "David Hoyt",
+      "expires": "2027-04-30",
+      "reason": "Copy and result buttons carry an aria-label that does not contain their visible text (WCAG 2.2 SC 2.5.3); pending label changes. Exception E-13."
+    }
+  ]
+}
