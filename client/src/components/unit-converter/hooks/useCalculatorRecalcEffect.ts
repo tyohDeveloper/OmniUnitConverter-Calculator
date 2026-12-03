@@ -48,5 +48,5 @@ export function useCalculatorRecalcEffect(args: UseCalculatorRecalcEffectArgs): 
       return;
     }
     recalculateSimple();
-  }, [calcValues[0], calcValues[1], calcValues[2], calcOp1, calcOp2]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [calcValues[0], calcValues[1], calcValues[2], calcOp1, calcOp2]);
 }

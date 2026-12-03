@@ -7,13 +7,13 @@
  *   FUNCTION LENGTH (all lib/ files, except listed data files):
  *     - Max 20 lines per exported or module-level function body
  *
- *   EXPORT COUNT (lib/calculator/, lib/units/, and lib/ root):
+ *   EXPORT COUNT (all of lib/, recursively):
  *     - Max 1 exported function/const per file
- *     - Known multi-export files excluded with rationale comments below
+ *     - Excluded files are listed below and recorded as E-16
  *
  *   FILE LENGTH (lib/calculator/ and lib/units/ only):
  *     - Max 100 lines per pure-function file
- *     - Known data/barrel files excluded with rationale comments below
+ *     - Excluded files are listed below and recorded as E-15
  */
 
 import fs from 'fs';
@@ -34,94 +34,44 @@ const EXPORT_COUNT_RULE_DIRS = [
 ];
 
 /**
- * Files excluded from export-count rule.
- * Each exclusion must have a stated reason.
+ * Files excluded from the export-count rule (C-6). Each is recorded as
+ * exception E-16 in docs/EXCEPTIONS.md with an owner and a review date.
+ * Only files that this counter flags are listed; remove an entry when the
+ * file is split.
  *
- * - index.ts:                   barrel re-export file
- * - shared-types.ts:            re-export barrel (post-split compatibility shim)
- * - siDerivedUnits.ts:          data-only, no functions
- * - categoryDimensions.ts:      data-only, no functions (canonical home post-split)
- * - types.ts:                   type definitions only (re-export shim post-split)
- * - prefixes.ts:                data-only
- * - prefixExponents.ts:         data-only
- * - helpers.ts:                 re-export barrel aggregating canonical helpers
- * - normalizeMassUnit.ts:       exports type + function (type cannot be in a separate .d.ts file)
- * - normalizeMassDisplay.ts:    exports type + function (same reason as above)
- * - applyRpnUnary.ts:           exports type + function (type is co-located with its function)
- * - applyRpnBinary.ts:          exports type + function (same reason as above)
- * - generateAlternativeRepresentations.ts: exports multiple steps of a single algorithm
- * - conversion-data.ts:         central data + utility module; refactoring into single-export
- *                               files would fragment related data and conversions across 20+ files
- * - localization.ts:            re-exports + constants barrel; not a function file
- * - formatting.ts:              public API module; exports multiple related formatters
- * - queryClient.ts:             React Query client utilities (apiRequest + getQueryFn are coupled)
- * - test-utils.ts:              test helper utilities; not production logic
- * - translateUi.ts:             translation data + accessor (data and function are coupled)
- * - translateUnit.ts:           translation data + accessor (data and function are coupled)
- * - siBaseUnits.ts:             data-only constants (SI_BASE_UNIT_SYMBOLS, SI_BASE_TO_DIMENSION,
- *                               DIMENSION_TO_SI_SYMBOL are strongly coupled and always imported together)
- * - siDerivedUnitsCatalog.ts:   data-only, single array constant
- * - nonSiUnitsCatalog.ts:       data-only, single array constant
- * - preferredRepresentations.ts: exports interface + constant (co-located by design)
- * - languageTypes.ts:           exports constant + derived type (co-located by design)
- * - unitDefinition.ts:          type definitions only (UnitDefinition + CategoryDefinition are coupled)
- * - measurementSystem.ts:       data-only const object + derived type (co-located by design)
- * - julianJdn.ts:               tightly-coupled Fliegel-Van Flandern JDN converters
- *                               (gregorianToJDN/julianToJDN/jdnToJulian/jdnToGregorian +
- *                               Revised Julian helpers). Always used together in per-
- *                               calendar dispatch; splitting into 6 single-export files
- *                               would fragment the algorithm across the module.
- * - computeJulianConversion.ts: parse+format helpers for Julian and Revised Julian
- *                               (4 functions dispatched together from computeDateConversion).
+ * - computeJulianConversion.ts, julianJdn.ts: one calendar algorithm whose
+ *   steps are dispatched together
+ * - conversion-data.ts, formatting.ts, localization.ts: central modules
+ *   pending a split (conversion-data and formatting are also over C-12, E-15)
+ * - translateUnit.ts: translation data and its accessor
+ * - siDerivedUnits.ts, categoryDimensions.ts, prefixes.ts,
+ *   prefixExponents.ts, siBaseUnits.ts: coupled data constants
+ * - normalizeMassUnit.ts: a type and its function (co-location)
  */
 const EXPORT_RULE_EXCLUDES = new Set([
-  'index.ts', 'shared-types.ts', 'siDerivedUnits.ts', 'categoryDimensions.ts',
-  'types.ts', 'prefixes.ts', 'prefixExponents.ts', 'helpers.ts',
-  'normalizeMassUnit.ts', 'normalizeMassDisplay.ts',
-  'applyRpnUnary.ts', 'applyRpnBinary.ts',
-  'generateAlternativeRepresentations.ts',
-  'conversion-data.ts', 'localization.ts', 'formatting.ts',
-  'queryClient.ts', 'test-utils.ts', 'translateUi.ts', 'translateUnit.ts',
-  'siBaseUnits.ts', 'siDerivedUnitsCatalog.ts', 'nonSiUnitsCatalog.ts',
-  'preferredRepresentations.ts', 'languageTypes.ts', 'unitDefinition.ts',
-  'measurementSystem.ts', 'julianJdn.ts', 'computeJulianConversion.ts',
+  'computeJulianConversion.ts', 'julianJdn.ts',
+  'conversion-data.ts', 'formatting.ts', 'localization.ts',
+  'translateUnit.ts',
+  'siDerivedUnits.ts', 'categoryDimensions.ts', 'prefixes.ts',
+  'prefixExponents.ts', 'siBaseUnits.ts',
+  'normalizeMassUnit.ts',
 ]);
 
 /**
- * Files excluded from file-length rule (lib/calculator/ and lib/units/ only).
- *
- * - index.ts, types.ts, *.ts data files: aggregation/type-only, not pure-function files
- * - normalizeDimensions.ts:    complex multi-step algorithm with necessary helper functions
- * - findDerivedUnitPower.ts:   iterates all SI units, multiple helper stubs in same file
- * - getDerivedUnit.ts:         similar multi-step lookup
- * - applyRpnUnary.ts:          25+ op dispatch requires multiple sub-dispatch functions
- * - applyRpnBinary.ts:         10 op dispatch with helpers
- * - generateAlternativeRepresentations.ts: multi-pass algorithm with multiple helpers
+ * Files excluded from this script's raw file-length count (C-12, E-15).
+ * categoryDimensions.ts is a data table: over 100 raw lines, within the
+ * limit when comment lines are skipped as ESLint counts them.
  */
 const FILE_LENGTH_EXCLUDES = new Set([
-  'index.ts', 'shared-types.ts', 'siDerivedUnits.ts', 'categoryDimensions.ts',
-  'types.ts', 'prefixes.ts', 'prefixExponents.ts', 'helpers.ts',
-  'normalizeMassUnit.ts', 'normalizeMassDisplay.ts',
-  'applyRpnUnary.ts', 'applyRpnBinary.ts',
-  'generateAlternativeRepresentations.ts',
-  'normalizeDimensions.ts', 'findDerivedUnitPower.ts', 'getDerivedUnit.ts',
-  'siBaseUnits.ts', 'siDerivedUnitsCatalog.ts', 'nonSiUnitsCatalog.ts',
-  'preferredRepresentations.ts',
+  'categoryDimensions.ts',
 ]);
 
 /**
- * Files excluded from function-length rule.
- *
- * - Data-only files: no functions, only constants/types
- * - localization.ts: constants + re-exports, `translate` function is ≤20 lines;
- *   the parser's brace-based termination is confused by array literals in this file
+ * Files excluded from this script's function-length heuristic (C-11, E-8).
+ * measurementSystem.ts is a data-only const object that the line-based
+ * heuristic misreads as a function; ESLint's AST rule passes it.
  */
 const FUNCTION_RULE_DATA_EXCLUDES = new Set([
-  'shared-types.ts', 'siDerivedUnits.ts', 'categoryDimensions.ts',
-  'types.ts', 'prefixes.ts', 'prefixExponents.ts',
-  'localization.ts',
-  'siBaseUnits.ts', 'siDerivedUnitsCatalog.ts', 'nonSiUnitsCatalog.ts',
-  'preferredRepresentations.ts', 'languageTypes.ts',
   'measurementSystem.ts',
 ]);
 

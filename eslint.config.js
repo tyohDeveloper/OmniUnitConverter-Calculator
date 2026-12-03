@@ -20,7 +20,6 @@
 // and drop the exception.
 
 import tseslint from 'typescript-eslint';
-import reactHooks from 'eslint-plugin-react-hooks';
 import noReexport from './scripts/eslint-rules/no-reexport.js';
 import noShapeNamedFile from './scripts/eslint-rules/no-shape-named-file.js';
 
@@ -45,47 +44,11 @@ const FILE_LEN = (max) => ['error', {
   skipComments: true,
 }];
 
-// Files excluded from function-length rule. Data-only or multi-step
-// algorithm files. See scripts/lint-size.mjs for original rationales.
-const FUNCTION_RULE_DATA_EXCLUDES = [
-  'client/src/lib/shared-types.ts',
-  'client/src/lib/units/siDerivedUnits.ts',
-  'client/src/lib/units/categoryDimensions.ts',
-  'client/src/lib/**/types.ts',
-  'client/src/lib/units/prefixes.ts',
-  'client/src/lib/units/prefixExponents.ts',
-  'client/src/lib/localization.ts',
-  'client/src/lib/units/siBaseUnits.ts',
-  'client/src/lib/units/siDerivedUnitsCatalog.ts',
-  'client/src/lib/units/nonSiUnitsCatalog.ts',
-  'client/src/lib/units/preferredRepresentations.ts',
-  'client/src/lib/units/languageTypes.ts',
-  'client/src/lib/units/measurementSystem.ts',
-];
-
-// Files excluded from lib/ file-length rule. Barrels, data, multi-step
-// algorithms. See scripts/lint-size.mjs for original rationales.
+// Files excluded from lib/ file-length rule. Only files that exceed the
+// limit are listed; each is recorded in docs/EXCEPTIONS.md.
 const LIB_FILE_LENGTH_EXCLUDES = [
-  'client/src/lib/**/index.ts',
-  'client/src/lib/shared-types.ts',
-  'client/src/lib/units/siDerivedUnits.ts',
-  'client/src/lib/units/categoryDimensions.ts',
-  'client/src/lib/**/types.ts',
-  'client/src/lib/units/prefixes.ts',
-  'client/src/lib/units/prefixExponents.ts',
-  'client/src/lib/**/helpers.ts',
-  'client/src/lib/units/normalizeMassUnit.ts',
-  'client/src/lib/units/normalizeMassDisplay.ts',
-  'client/src/lib/calculator/applyRpnUnary.ts',
-  'client/src/lib/calculator/applyRpnBinary.ts',
-  'client/src/lib/si-representations/generateSIRepresentations.ts',
-  'client/src/lib/si-representations/generateAlternativeRepresentations.ts',
-  'client/src/lib/units/siBaseUnits.ts',
-  'client/src/lib/units/siDerivedUnitsCatalog.ts',
-  'client/src/lib/units/nonSiUnitsCatalog.ts',
-  'client/src/lib/units/preferredRepresentations.ts',
+  // EXCEPTION E-15 [C-12]: over the 100-line PURE limit; split pending.
   'client/src/lib/conversion-data.ts',
-  'client/src/lib/localization.ts',
   'client/src/lib/formatting.ts',
 ];
 
@@ -98,10 +61,8 @@ const TSX_FILE_LENGTH_EXCLUDES = [
   'client/src/features/unit-converter/app/UnitConverterApp.tsx',
 ];
 
-// Controller/state hook files that exceed the 150-line cap. Council-07
-// through -11 shrank these substantially; the remaining excess is
-// orchestration wiring that cannot be extracted without leaking hook
-// internals across module boundaries. Tracked for follow-up.
+// EXCEPTION E-15 [C-12]: controller hook files over the 150-line cap
+// (orchestration wiring). Each is recorded in docs/EXCEPTIONS.md.
 const HOOK_FILE_LENGTH_EXCLUDES = [
   'client/src/components/unit-converter/hooks/useConverterController.ts',
   'client/src/components/unit-converter/hooks/useCalculatorController.ts',
@@ -110,50 +71,24 @@ const HOOK_FILE_LENGTH_EXCLUDES = [
 ];
 
 export default tseslint.config(
-  // Global ignores. We do NOT lint the shadcn/ui primitives, test files,
-  // scripts, or generated artifacts.
+  // Global ignores: dependencies, build output, tests, build scripts and
+  // config files. All application source under client/src is linted.
   {
     ignores: [
       'node_modules/**',
       'dist/**',
-      'client/src/components/ui/**',
+      // Not application code: tests and build scripts (E-17).
       'tests/**',
       'scripts/**',
-      'client/src/hooks/**',
-      'client/src/pages/**',
-      'client/src/lib/queryClient.ts',
-      'client/src/lib/test-utils.ts',
-      'client/src/lib/translateUi.ts',
-      'client/src/lib/translateUnit.ts',
-      'client/src/lib/units/unitDefinition.ts',
       // Vite config, tailwind config, etc. — root-level configs
       '*.config.*',
       'client/**/*.d.ts',
     ],
   },
 
-  // Suppress "unused eslint-disable directive" warnings. Once react-hooks
-  // is enabled (future task), the existing inline disables will be used
-  // again; keeping them documents intent.
-  {
-    linterOptions: {
-      reportUnusedDisableDirectives: 'off',
-    },
-  },
-
   // Base TS ruleset — provides the parser and plugin. We only care about
   // the two size rules; recommended lint rules are disabled below.
   tseslint.configs.base,
-
-  // Register react-hooks so inline disables ("eslint-disable-next-line
-  // react-hooks/exhaustive-deps") don't error out. We intentionally do
-  // NOT enable the rule — dep-array enforcement isn't part of council-12's
-  // scope. Adding the plugin merely teaches ESLint that the rule name
-  // exists.
-  {
-    plugins: { 'react-hooks': reactHooks },
-    rules: { 'react-hooks/exhaustive-deps': 'off' },
-  },
 
   // §3.8: no re-exports. See scripts/eslint-rules/no-reexport.js.
   {
@@ -210,13 +145,6 @@ export default tseslint.config(
   // ─── Exceptions ───────────────────────────────────────────────
 
   {
-    files: FUNCTION_RULE_DATA_EXCLUDES,
-    rules: {
-      'max-lines-per-function': 'off',
-    },
-  },
-
-  {
     files: LIB_FILE_LENGTH_EXCLUDES,
     rules: {
       'max-lines': 'off',
@@ -271,8 +199,9 @@ export default tseslint.config(
       'client/src/components/unit-converter/hooks/useCalculatorState.ts',
       'client/src/components/unit-converter/hooks/useConverterState.ts',
       'client/src/components/unit-converter/hooks/useUiPrefsState.ts',
-      'client/src/components/unit-converter/hooks/useRpnState.ts',
       'client/src/components/unit-converter/hooks/useFlashFlag.ts',
+      // Vendored shadcn/ui toast hook.
+      'client/src/hooks/use-toast.ts',
     ],
     rules: {
       'max-lines-per-function': 'off',
@@ -286,7 +215,6 @@ export default tseslint.config(
     files: [
       'client/src/lib/conversion-data.ts',
       'client/src/lib/si-representations/generateSIRepresentations.ts',
-      'client/src/lib/units/normalizeMassDisplay.ts',
     ],
     rules: {
       'max-lines-per-function': 'off',

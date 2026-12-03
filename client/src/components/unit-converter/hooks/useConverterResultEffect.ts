@@ -38,7 +38,7 @@ function parseInput(
  * parses (respecting compound formats) and delegates to
  * computeConversion.
  *
- * The eslint-disable is necessary: parseDMS/parseFtIn/parseNumberWith
+ * The dependency list is deliberate: parseDMS/parseFtIn/parseNumberWith
  * Format are referentially unstable across numberFormat changes, so
  * the dep array intentionally uses numberFormat as the trigger and
  * omits the parsers.
@@ -69,5 +69,5 @@ export function useConverterResultEffect(args: UseConverterResultEffectArgs): vo
     if (family === 'SYMBOLIC') { runSymbolicBranch(args); return; }
     runNumericBranch(args);
   }, [args.inputValue, args.fromUnit, args.toUnit, args.activeCategory,
-      args.fromPrefix, args.toPrefix, args.numberFormat, args.language]); // eslint-disable-line react-hooks/exhaustive-deps
+      args.fromPrefix, args.toPrefix, args.numberFormat, args.language]);
 }
