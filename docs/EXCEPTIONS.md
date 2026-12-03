@@ -19,7 +19,7 @@ Policy: `tyohDeveloper/engineering-standards` release 1.2.1.0. Rule C-27: every 
 
 ## Accessibility baseline (AX-7)
 
-Baseline file: [`tests/e2e/accessibility-baseline.json`](../tests/e2e/accessibility-baseline.json), checked by `tests/e2e/accessibility.e2e.ts` in the e2e job. Each entry carries an owner and an expiry; the test fails on any violation not listed, on a listed violation that no longer occurs, and on an expired entry. Entries belong to E-12 and E-13.
+Baseline file: [`tests/e2e/accessibility-baseline.json`](../tests/e2e/accessibility-baseline.json), checked by `tests/e2e/accessibility.e2e.ts` in the e2e job. The scan covers the three tabs, and the help panel, sources panel and simple calculator pane within their containers. Each entry carries an owner and an expiry; the test fails on any violation not listed, on a listed violation that no longer occurs, and on an expired entry. Entries belong to E-12 and E-13.
 
 Closed exceptions are moved to a "Closed" table below with the closing commit.
 

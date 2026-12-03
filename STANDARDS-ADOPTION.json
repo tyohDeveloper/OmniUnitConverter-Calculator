@@ -168,7 +168,7 @@
       "enforcement": "automated"
     },
     {
-      "requirement": "AX-7 automated accessibility check with baseline (E-12, E-13)",
+      "requirement": "AX-7 automated accessibility check on every view and the panels and panes reachable from it, with baseline (E-12, E-13)",
       "command": "npm run test:e2e -- tests/e2e/accessibility.e2e.ts",
       "enforcement": "automated"
     },
