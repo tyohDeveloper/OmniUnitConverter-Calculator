@@ -205,6 +205,7 @@ export function DirectPane({
                     <button
                       key={exp}
                       onClick={() => setDirectExponents({ ...directExponents, [unit]: exp })}
+                      aria-pressed={isSelected}
                       className={`w-12 h-7 text-xs font-mono border transition-all text-center shrink-0 ${
                         isSelected
                           ? 'bg-accent text-accent-foreground border-accent'
