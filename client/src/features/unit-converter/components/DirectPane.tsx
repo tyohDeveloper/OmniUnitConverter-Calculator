@@ -95,9 +95,10 @@ export function DirectPane({
         {/* Top row: Value input, Result display, and buttons */}
         <div className="flex items-end gap-4">
           <div className="flex flex-col gap-2">
-            <Label className="text-xs font-mono uppercase text-muted-foreground">{t('Value')}</Label>
+            <Label htmlFor="custom-value" className="text-xs font-mono uppercase text-muted-foreground">{t('Value')}</Label>
             <Input
               ref={customValueInputRef}
+              id="custom-value"
               type="text"
               inputMode="text"
               value={directValue}
