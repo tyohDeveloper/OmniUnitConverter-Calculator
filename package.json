@@ -18,11 +18,12 @@
     "minify:artifact": "node scripts/minify-artifact.mjs",
     "verify:build": "node scripts/verify-build.mjs",
     "build:fast": "vite build",
-    "build": "npm run check && npm run lint:size && npm run lint && npm run lint:dead && npm run lint:secrets && npm run test:run && npm run build:bundle && npm run minify:artifact && npm run verify:build",
+    "build": "npm run check && npm run lint:size && npm run lint && npm run lint:dead && npm run lint:secrets && npm run check:bindings && npm run test:run && npm run build:bundle && npm run minify:artifact && npm run verify:build",
     "lint:dead": "knip",
     "licenses": "node scripts/licenses.mjs",
     "licenses:check": "npm run licenses && git diff --exit-code -- THIRD_PARTY_LICENSES.md",
-    "lint:secrets": "secretlint \"**/*\""
+    "lint:secrets": "secretlint \"**/*\"",
+    "check:bindings": "node scripts/check-bindings.mjs"
   },
   "dependencies": {
     "@radix-ui/react-label": "^2.1.8",
