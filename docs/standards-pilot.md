@@ -2,17 +2,17 @@
 
 Status: active from 2026-12-03. Owner: David Hoyt.
 
-This application is a pilot application for draft engineering standards 1.2.0.0, under the hub's [pilot plan](https://github.com/tyohDeveloper/engineering-standards/blob/b3a158de40afe7e5ea6c8171865f042ec8b29557/docs/pilots/1.2.0.0-pilot.md) (decision D10). The pilot tests the draft rules; it does not make them binding here.
+This application is a pilot application for draft engineering standards 1.2.0.0, under the hub's [pilot plan](https://github.com/tyohDeveloper/engineering-standards/blob/1353c7866b27b5fad8e3b4b14fe7a7684e3a35e3/docs/pilots/1.2.0.0-pilot.md) (decision D10). The pilot tests the draft rules; it does not make them binding here.
 
 ## Pinned draft
 
 | Field | Value |
 |---|---|
 | Hub branch | `proposal/language-and-environment-scope` |
-| Pinned commit | [`b3a158de40afe7e5ea6c8171865f042ec8b29557`](https://github.com/tyohDeveloper/engineering-standards/tree/b3a158de40afe7e5ea6c8171865f042ec8b29557) |
+| Pinned commit | [`1353c7866b27b5fad8e3b4b14fe7a7684e3a35e3`](https://github.com/tyohDeveloper/engineering-standards/tree/1353c7866b27b5fad8e3b4b14fe7a7684e3a35e3) |
 | Approved policy kept | `1.0.1.0` in `STANDARDS-ADOPTION.json` (unchanged; the hub validator accepts only approved releases) |
 
-The pinned commit predates the revision of decision D3b ([hub PR #31](https://github.com/tyohDeveloper/engineering-standards/pull/31)), which this note follows. The pin moves to the merged revision in its own change.
+The pinned commit includes the revision of decision D3b ([hub PR #31](https://github.com/tyohDeveloper/engineering-standards/pull/31)). Earlier pin: `b3a158d` (2026-12-03), before that revision.
 
 ## Exclusions check
 
