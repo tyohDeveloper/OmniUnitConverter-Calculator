@@ -11,6 +11,7 @@ import { parseDirectEntry } from '@/lib/parsing/parseDirectEntry';
 import type { NumberFormat } from '@/lib/units/numberFormat';
 import { getMatchingPhysicalQuantities } from '@/lib/units/matchPhysicalQuantities';
 import { useConverterContext } from '@/components/unit-converter/context/ConverterContext';
+import { copyText } from '@/components/unit-converter/hooks/announcer';
 
 interface DirectPaneProps {
   activeTab: string;
@@ -63,7 +64,7 @@ export function DirectPane({
     const unitSymbol = buildDirectUnitSymbol();
     const valueStr = formatForClipboard(numValue, precision);
     const textToCopy = unitSymbol ? `${valueStr} ${unitSymbol}` : valueStr;
-    navigator.clipboard.writeText(textToCopy);
+    copyText(textToCopy);
     const dims = buildDirectDimensions();
     onCopyAndPushToCalculator(numValue, dims);
   };
