@@ -54,7 +54,7 @@ export default function UnitConverterApp({ helpOpen, setHelpOpen, sourcesOpen, s
     setFromUnit, setToUnit, setFromPrefix, setToPrefix,
     handleConverterSmartPasteClick, handleCustomSmartPasteClick,
     handleDirectCopyAndPushToCalculator, handleQuantityClick,
-    refocusInput, reformatInputValue,
+    reformatInputValue,
     parseNumberWithFormat, t, translateUnitName,
     formatResultValue,
     formatForClipboard, formatNumberWithSeparators,
@@ -260,7 +260,9 @@ export default function UnitConverterApp({ helpOpen, setHelpOpen, sourcesOpen, s
         ))}
       </nav>
 
-      <div className="-mt-1 md:overflow-y-auto md:pr-1 overflow-x-auto">
+      {/* Skip-link target (client/index.html): past the category list, so
+          the converter is one Tab from the link (AX-8 finding F-4, #56). */}
+      <div id="converter-content" tabIndex={-1} className="-mt-1 md:overflow-y-auto md:pr-1 overflow-x-auto outline-none">
         <div className="min-w-max space-y-4">
         <div className="mb-2">
           <div className="flex items-center justify-between">
@@ -311,9 +313,7 @@ export default function UnitConverterApp({ helpOpen, setHelpOpen, sourcesOpen, s
                   const oldFormat = numberFormat;
                   reformatInputValue(oldFormat, newFormat);
                   setNumberFormat(newFormat);
-                  refocusInput();
                 }}
-                onOpenChange={(open) => { if (!open) refocusInput(); }}
               >
                 <SelectTrigger aria-label={t('Number formatting')} className="h-10 w-[180px] text-xs" data-testid="select-number-format">
                   <SelectValue />
@@ -331,8 +331,7 @@ export default function UnitConverterApp({ helpOpen, setHelpOpen, sourcesOpen, s
               </Select>
               <Select
                 value={language}
-                onValueChange={(val) => { setLanguage(val as SupportedLanguage); refocusInput(); }}
-                onOpenChange={(open) => { if (!open) refocusInput(); }}
+                onValueChange={(val) => { setLanguage(val as SupportedLanguage); }}
               >
                 <SelectTrigger aria-label={t('Language')} className="h-10 w-[75px] text-xs" data-testid="select-language">
                   <SelectValue placeholder="" />

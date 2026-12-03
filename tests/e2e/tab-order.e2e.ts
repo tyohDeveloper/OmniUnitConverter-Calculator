@@ -43,4 +43,33 @@ test.describe('Tab order', () => {
     const customInert = await page.getByTestId('custom-input-value').evaluate((el) => !!el.closest('[inert]'));
     expect(customInert).toBe(false);
   });
+
+  // AX-8 finding F-9 (#56): a select keeps focus after a choice or Escape.
+  for (const testid of ['select-from-unit', 'select-precision', 'select-language']) {
+    test(`${testid} keeps focus after a choice and after Escape`, async ({ page }) => {
+      await page.goto('/');
+      const trigger = page.getByTestId(testid);
+      await trigger.focus();
+      await page.keyboard.press('Enter');
+      await expect(page.getByRole('listbox')).toBeVisible();
+      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(250);
+      await expect(trigger).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(page.getByRole('listbox')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(250);
+      await expect(trigger).toBeFocused();
+    });
+  }
+
+  // AX-8 finding F-4 (#56): the skip link passes the category list.
+  test('the skip link reaches the converter tabs in one Tab', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('a.skip-link').focus();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Tab');
+    await expect(page.getByTestId('tab-converter')).toBeFocused();
+  });
 });
