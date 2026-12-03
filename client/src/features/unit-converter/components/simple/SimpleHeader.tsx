@@ -3,6 +3,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { CommonFieldWidth, RpnBtnWidth } from '@/components/unit-converter/constants';
+import { focusModeSwitch, MODE_SWITCH_ID } from '../focusModeSwitch';
 import type { UseCalculatorControllerReturn } from '@/components/unit-converter/hooks/useCalculatorControllerReturn';
 
 interface SimpleHeaderProps {
@@ -32,13 +33,15 @@ export function SimpleHeader({ controller }: SimpleHeaderProps) {
       style={{ gridTemplateColumns: `${CommonFieldWidth} repeat(8, ${RpnBtnWidth})` }}
     >
       <div className="flex items-center justify-between" style={{ width: CommonFieldWidth, maxWidth: CommonFieldWidth }}>
-        <Label
+        <button
+          type="button"
+          id={MODE_SWITCH_ID}
           data-testid="button-switch-to-rpn"
-          className="text-xs font-mono uppercase text-foreground cursor-pointer hover:text-accent transition-colors px-2 py-1 rounded border border-border/30"
-          onClick={() => switchToRpn()}
+          className="text-left text-xs font-mono uppercase text-foreground cursor-pointer hover:text-accent transition-colors px-2 py-1 rounded border border-border/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          onClick={() => { switchToRpn(); focusModeSwitch(); }}
         >
-          {t('CALCULATOR') + ' ⇅'}
-        </Label>
+          {t('CALCULATOR')}<span aria-hidden="true"> ⇅</span>
+        </button>
         <div className="flex items-center gap-1.5">
           <Label className="text-xs text-foreground">{t('Precision')}</Label>
           <Select
