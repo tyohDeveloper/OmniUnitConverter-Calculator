@@ -1,3 +1,4 @@
+import { compareCodeUnits } from '../ordering/compareCodeUnits';
 import type { DimensionalFormula } from '../units/dimensionalFormula';
 
 const SI_SYMBOLS: Record<keyof DimensionalFormula, string> = {
@@ -22,10 +23,10 @@ const termSymbol = (dim: string, exp: number): string => {
 export const buildDimensionalSymbol = (dims: DimensionalFormula): string => {
   const positiveTerms = Object.entries(dims)
     .filter(([_, exp]) => exp !== undefined && exp > 0)
-    .sort(([a], [b]) => a.localeCompare(b));
+    .sort(([a], [b]) => compareCodeUnits(a, b));
   const negativeTerms = Object.entries(dims)
     .filter(([_, exp]) => exp !== undefined && exp < 0)
-    .sort(([a], [b]) => a.localeCompare(b));
+    .sort(([a], [b]) => compareCodeUnits(a, b));
   const parts = [
     ...positiveTerms.map(([dim, exp]) => termSymbol(dim, exp!)),
     ...negativeTerms.map(([dim, exp]) => termSymbol(dim, exp!)),

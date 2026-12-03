@@ -1,3 +1,4 @@
+import { compareSymbols } from '../ordering/compareSymbols';
 import type { SIRepresentation } from './siRepresentation';
 import { countUnits } from '../unit-symbols/countUnits';
 import { sumAbsExponents } from '../unit-symbols/sumAbsExponents';
@@ -17,7 +18,7 @@ function compareRepresentations(a: SIRepresentation, b: SIRepresentation): numbe
   const aSpec = a.derivedUnits?.some(u => SPECIALTY_DERIVED_UNITS.has(u)) ?? false;
   const bSpec = b.derivedUnits?.some(u => SPECIALTY_DERIVED_UNITS.has(u)) ?? false;
   if (aSpec !== bSpec) return aSpec ? 1 : -1;
-  return a.displaySymbol.localeCompare(b.displaySymbol);
+  return compareSymbols(a.displaySymbol, b.displaySymbol);
 }
 
 /**

@@ -1,3 +1,4 @@
+import { compareSymbols } from '../ordering/compareSymbols';
 import type { DimensionalFormula } from '../units/dimensionalFormula';
 import { isDimensionEmpty } from '../dimensions/isDimensionEmpty';
 import { canApplyDerivedUnit } from './canApplyDerivedUnit';
@@ -43,7 +44,7 @@ function splitBySign(remaining: DimensionalFormula): { pos: DimensionalFormula; 
 }
 
 function buildNormalizedSymbol(remaining: DimensionalFormula, usedUnits: Map<string, number>): string {
-  const sortedDerived = Array.from(usedUnits.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+  const sortedDerived = Array.from(usedUnits.entries()).sort((a, b) => compareSymbols(a[0], b[0]));
   const derivedParts = sortedDerived.map(([s, n]) => (n === 1 ? s : s + toSuperscript(n)));
   const parts: string[] = [];
   if (formatDimensions(remaining)) {
