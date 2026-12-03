@@ -11,6 +11,7 @@ import type { UseConverterControllerReturn } from '@/components/unit-converter/h
 import type { CategoryDefinition } from '@/lib/units/unitDefinition';
 import type { UnitDefinition } from '@/lib/units/unitDefinition';
 import type { ConverterFlash } from '../ConverterPane';
+import { useAnnounceResult } from '@/components/unit-converter/hooks/useAnnounceResult';
 
 interface ConverterOutputSectionProps {
   controller: UseConverterControllerReturn;
@@ -61,19 +62,13 @@ export function ConverterOutputSection({
               : formatResultValue(result, precision) + resultSuffix)
         : '');
 
+  const toPrefixSymbol = toUnitData?.allowPrefixes && toPrefixData.id !== 'none' ? toPrefixData.symbol : '';
+  useAnnounceResult(hasResult ? spokenResult(formattedResultText, toPrefixSymbol, toUnitData, translateUnitName) : null);
+
   return (
     <div className="flex flex-col gap-2">
       {/* Row 1: Result, Prefix, Unit Selector */}
       <div className="flex gap-2">
-        {/* Dedicated live region — more robust across assistive tech than aria-live on an interactive element */}
-        <span
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          className="sr-only"
-        >
-          {formattedResultText}
-        </span>
         <motion.button
           type="button"
           aria-label={t('Copy result')}
@@ -183,4 +178,15 @@ export function ConverterOutputSection({
       )}
     </div>
   );
+}
+
+// "5,000 m, Metre": the value with its symbol, then the unit's name, so a
+// screen reader does not have to spell out an unfamiliar symbol (#54).
+function spokenResult(
+  value: string, prefixSymbol: string, unit: UnitDefinition | undefined, unitName: (name: string) => string,
+): string {
+  if (!unit) return value;
+  const symbol = `${prefixSymbol}${unit.symbol}`;
+  const name = unitName(unit.name);
+  return name && name !== unit.symbol ? `${value} ${symbol}, ${name}` : `${value} ${symbol}`;
 }
