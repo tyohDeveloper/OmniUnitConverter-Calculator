@@ -280,6 +280,7 @@ export default tseslint.config(
       'no-restricted-syntax': ['error',
         { selector: "NewExpression[callee.name='Date'][arguments.length=0]", message: 'C-3: inject the current time; do not read the clock in PURE.' },
         { selector: "CallExpression[callee.object.name='Date'][callee.property.name='now']", message: 'C-3: inject the current time.' },
+        { selector: "MemberExpression[object.name='Temporal'][property.name='Now']", message: 'C-3: inject the current time; do not read Temporal.Now in PURE.' },
         { selector: "CallExpression[callee.object.name='Math'][callee.property.name='random']", message: 'C-3: inject randomness.' },
         { selector: "CallExpression[callee.name='fetch']", message: 'C-3: no network in PURE.' },
         { selector: "MemberExpression[object.name=/^(localStorage|sessionStorage|navigator|document|window|location|history|performance|crypto)$/]", message: 'C-3: no ambient browser state in PURE; pass values in.' },
