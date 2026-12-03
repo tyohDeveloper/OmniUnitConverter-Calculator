@@ -86,6 +86,7 @@ export function DirectPane({
       className={`w-full p-6 md:p-8 bg-card border-border/50 shadow-xl relative overflow-hidden col-start-1 row-start-1 transition-opacity duration-150 ${
         activeTab === 'custom' ? 'opacity-100' : 'opacity-0 pointer-events-none'
       }`}
+      inert={activeTab !== 'custom'}
     >
       <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none" />
 
