@@ -2,6 +2,7 @@ import { MotionConfig } from "framer-motion";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/home";
+import { ConverterProvider } from "@/components/unit-converter/context/ConverterContext";
 
 // Single page, no routing: the artifact must render from any URL path
 // (file://, a hosted sub-path, or the apex), so nothing depends on location.
@@ -10,8 +11,11 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <TooltipProvider>
-        <Toaster />
-        <Home />
+        {/* The provider wraps the toasts and the page header so their labels follow the language (AX-6). */}
+        <ConverterProvider>
+          <Toaster />
+          <Home />
+        </ConverterProvider>
       </TooltipProvider>
     </MotionConfig>
   );

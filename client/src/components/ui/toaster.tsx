@@ -1,4 +1,5 @@
 import { useToast } from "@/hooks/use-toast"
+import { useUiText } from "@/components/unit-converter/hooks/useUiText"
 import {
   Toast,
   ToastClose,
@@ -10,9 +11,10 @@ import {
 
 export function Toaster() {
   const { toasts } = useToast()
+  const t = useUiText()
 
   return (
-    <ToastProvider>
+    <ToastProvider label={t("Notification")}>
       {toasts.map(function ({ id, title, description, action, ...props }) {
         return (
           <Toast key={id} {...props}>
@@ -27,7 +29,7 @@ export function Toaster() {
           </Toast>
         )
       })}
-      <ToastViewport />
+      <ToastViewport label={t("Notifications ({hotkey})")} />
     </ToastProvider>
   )
 }

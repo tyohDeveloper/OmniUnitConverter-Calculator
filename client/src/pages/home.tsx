@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import UnitConverterApp from '@/features/unit-converter/app/UnitConverterApp';
-import { ConverterProvider } from '@/components/unit-converter/context/ConverterContext';
+import { useUiText } from '@/components/unit-converter/hooks/useUiText';
 
 const APP_VERSION = '5.2.1.0';
 
 export default function Home() {
+  const t = useUiText();
   const [helpOpen, setHelpOpenRaw] = useState(false);
   const [sourcesOpen, setSourcesOpenRaw] = useState(false);
   const setHelpOpen = (open: boolean) => { setHelpOpenRaw(open); if (open) setSourcesOpenRaw(false); };
@@ -23,7 +24,7 @@ export default function Home() {
             <button
               onClick={() => setHelpOpen(!helpOpen)}
               data-testid="button-open-help"
-              aria-label="Open help"
+              aria-label={t('Open help')}
               className="w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center text-white text-xs font-bold leading-none hover:bg-blue-400 transition-colors flex-shrink-0"
             >
               i
@@ -31,23 +32,21 @@ export default function Home() {
             <button
               onClick={() => setSourcesOpen(!sourcesOpen)}
               data-testid="button-open-sources"
-              aria-label="Open sources"
+              aria-label={t('Open sources')}
               className="w-5 h-5 rounded-full bg-muted-foreground/70 flex items-center justify-center text-background text-xs font-bold leading-none hover:bg-muted-foreground transition-colors flex-shrink-0"
             >
               ※
             </button>
           </div>
-          <div className="text-xs font-mono text-muted-foreground hidden sm:block" aria-label={`Version ${APP_VERSION}`}>
-            v{APP_VERSION}
+          <div className="text-xs font-mono text-muted-foreground hidden sm:block">
+            <span className="sr-only">{t('Version')} </span><span aria-hidden="true">v</span>{APP_VERSION}
           </div>
         </div>
       </header>
 
       {/* Main Content */}
       <main id="main-content" className="flex-1 min-h-0 overflow-y-auto py-4 md:py-6">
-        <ConverterProvider>
-          <UnitConverterApp helpOpen={helpOpen} setHelpOpen={setHelpOpen} sourcesOpen={sourcesOpen} setSourcesOpen={setSourcesOpen} />
-        </ConverterProvider>
+        <UnitConverterApp helpOpen={helpOpen} setHelpOpen={setHelpOpen} sourcesOpen={sourcesOpen} setSourcesOpen={setSourcesOpen} />
       </main>
     </div>
   );
