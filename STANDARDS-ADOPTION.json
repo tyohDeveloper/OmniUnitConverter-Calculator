@@ -178,8 +178,13 @@
       "enforcement": "automated"
     },
     {
-      "requirement": "AX-3 keyboard operation of the calculator mode switch (Tab order across the page is not yet tested)",
+      "requirement": "AX-3 keyboard operation of the calculator mode switch",
       "command": "npm run test:e2e -- tests/e2e/calculator-mode-keyboard.e2e.ts",
+      "enforcement": "automated"
+    },
+    {
+      "requirement": "AX-3 Tab order: Tab from the converter input reaches the calculator mode switch, is not pulled back to the input, and skips the hidden pane",
+      "command": "npm run test:e2e -- tests/e2e/tab-order.e2e.ts",
       "enforcement": "automated"
     },
     {
