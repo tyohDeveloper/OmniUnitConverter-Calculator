@@ -124,7 +124,7 @@ export function ConverterOutputSection({
                       <span className="font-bold">{u.symbol}</span>
                     ) : (
                       <>
-                        <span className="font-bold me-2">{u.symbol}</span>
+                        <span className="font-bold me-2">{u.symbol}</span>{' '}
                         <span className="opacity-70">{translateUnitName(u.name)}</span>
                       </>
                     )}

@@ -15,21 +15,35 @@ const SelectValue = SelectPrimitive.Value
 const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger>
->(({ className, children, ...props }, ref) => (
-  <SelectPrimitive.Trigger
-    ref={ref}
-    className={cn(
-      "flex h-9 w-full items-center justify-between whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm ring-offset-background data-[placeholder]:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
-      className
-    )}
-    {...props}
-  >
-    {children}
-    <SelectPrimitive.Icon asChild>
-      <ChevronDown className="h-4 w-4 opacity-50" />
-    </SelectPrimitive.Icon>
-  </SelectPrimitive.Trigger>
-))
+>(({ className, children, "aria-label": label, id, ...props }, ref) => {
+  // A combobox takes its name only from authored labels, so an aria-label
+  // hides the selected value (AX-8 finding F-6, #55). Name the trigger by
+  // its label and the value it shows: "Unit kg Kilogram". The value is
+  // referenced through a wrapper span; referencing the trigger itself works
+  // in Chromium but Firefox then reads only the label.
+  const autoId = React.useId()
+  const triggerId = id ?? `select-trigger-${autoId}`
+  const labelId = `${triggerId}-label`
+  const valueId = `${triggerId}-value`
+  return (
+    <SelectPrimitive.Trigger
+      ref={ref}
+      id={triggerId}
+      aria-labelledby={label ? `${labelId} ${valueId}` : undefined}
+      className={cn(
+        "flex h-9 w-full items-center justify-between whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm ring-offset-background data-[placeholder]:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 [&>span>span]:line-clamp-1",
+        className
+      )}
+      {...props}
+    >
+      {label && <span id={labelId} hidden>{label}</span>}
+      <span id={valueId}>{children}</span>
+      <SelectPrimitive.Icon asChild>
+        <ChevronDown className="h-4 w-4 opacity-50" />
+      </SelectPrimitive.Icon>
+    </SelectPrimitive.Trigger>
+  )
+})
 SelectTrigger.displayName = SelectPrimitive.Trigger.displayName
 
 const SelectScrollUpButton = React.forwardRef<
