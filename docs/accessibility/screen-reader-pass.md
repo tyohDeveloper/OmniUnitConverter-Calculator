@@ -8,6 +8,7 @@ engineering-standards AX-8: a full pass precedes each major release (a change in
 2. Fill in one column per pair checked. A full pass checks all five pairs and every flow. A smoke test checks the changed views plus one flow on one pair.
 3. Mark each cell **pass**, **fail (F-n)** or **n/a**, and describe each failure under Findings.
 4. Commit the receipt in the release PR. A release without a receipt for its tier does not meet AX-8.
+5. A pass that covers only some pairs is recorded as `passes/<version or commit>-<pairs>-partial.md`, for example `passes/11909e1-p5-partial.md`. It counts toward a full pass only when the other pairs are checked at the same commit.
 
 ## Template
 
