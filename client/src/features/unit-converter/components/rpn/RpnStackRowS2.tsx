@@ -58,6 +58,7 @@ export function RpnStackRowS2({ controller, flashRpnField2, onOpButtonMouseDown 
         formatNumberWithSeparators={formatNumberWithSeparators}
         precision={calculatorPrecision}
         testId="rpn-field-s2"
+        label="Z"
         preserveSourceUnit={preserveSourceUnit}
       />
       {s2Buttons.map((btn, i) => {

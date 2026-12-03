@@ -161,5 +161,11 @@
   "Copied": "복사됨",
   "Pasted": "붙여넣음",
   "Units swapped": "단위를 바꿈",
-  "Categories": "범주"
+  "Categories": "범주",
+  "empty": "비어 있음",
+  "Field 1": "필드 1",
+  "Field 2": "필드 2",
+  "Field 3": "필드 3",
+  "calc-field-empty-hint": "변환기 결과를 복사하여 이 필드를 채우세요",
+  "calc-result-empty-hint": "필드 1과 2를 채우고 연산자를 선택하세요"
 }

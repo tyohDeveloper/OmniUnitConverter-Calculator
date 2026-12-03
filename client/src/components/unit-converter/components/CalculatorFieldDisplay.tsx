@@ -4,6 +4,7 @@ import type { CalcValue } from '@/lib/units/calcValue';
 import { formatDimensions } from '@/lib/unit-symbols/formatDimensions';
 import { formatCalcValueDisplay } from '@/lib/calculator/formatCalcValueDisplay';
 import { FIELD_HEIGHT } from '../constants';
+import { useUiText } from '../hooks/useUiText';
 
 // §1.6: the display formula is single-sourced in
 // lib/calculator/formatCalcValueDisplay, which uses composeUnit
@@ -16,7 +17,11 @@ interface CalculatorFieldDisplayProps {
   value: CalcValue | null;
   onClick?: () => void;
   onMouseDown?: (e: React.MouseEvent) => void;
-  ariaLabel?: string;
+  /** Register or field name ("Y", "Field 1"). With a label the field is
+   *  always a focusable button named with its value (AX-8 F-10, F-12). */
+  label?: string;
+  /** Read as the description of an empty labelled field. */
+  emptyHint?: string;
   isFlashing?: boolean;
   isResult?: boolean;
   formatNumberWithSeparators: (value: number, precision: number) => string;
@@ -31,7 +36,8 @@ export function CalculatorFieldDisplay({
   value,
   onClick,
   onMouseDown,
-  ariaLabel,
+  label,
+  emptyHint,
   isFlashing = false,
   isResult = false,
   formatNumberWithSeparators,
@@ -41,6 +47,8 @@ export function CalculatorFieldDisplay({
   testId,
   preserveSourceUnit = false,
 }: CalculatorFieldDisplayProps) {
+  const t = useUiText();
+  const descriptionId = React.useId();
   const baseClass = isResult 
     ? 'px-3 bg-muted/20 border border-accent/50 rounded-md flex items-center justify-between select-none'
     : 'px-3 bg-muted/30 border border-border/50 rounded-md flex items-center justify-between select-none';
@@ -84,11 +92,32 @@ export function CalculatorFieldDisplay({
     'data-testid': testId,
   };
 
+  if (label && onClick) {
+    const spoken = displayData
+      ? `${label}: ${[displayData.formattedValue, displayData.unitSymbol].filter(Boolean).join(' ')}`
+      : `${label}: ${t('empty')}`;
+    // An empty field stays focusable (aria-disabled, not disabled) so a
+    // screen-reader user can find it and hear how to fill it.
+    return (
+      <motion.button
+        type="button"
+        aria-label={spoken}
+        aria-describedby={descriptionId}
+        aria-disabled={value ? undefined : true}
+        onMouseDown={onMouseDown}
+        onClick={value ? onClick : undefined}
+        {...motionProps}
+      >
+        {content}
+        <span id={descriptionId} hidden>{value ? t('Copy') : emptyHint}</span>
+      </motion.button>
+    );
+  }
+
   if (value && onClick) {
     return (
       <motion.button
         type="button"
-        aria-label={ariaLabel}
         onMouseDown={onMouseDown}
         onClick={onClick}
         {...motionProps}

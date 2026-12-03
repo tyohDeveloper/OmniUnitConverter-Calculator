@@ -161,5 +161,11 @@
   "Copied": "Copié",
   "Pasted": "Collé",
   "Units swapped": "Unités permutées",
-  "Categories": "Catégories"
+  "Categories": "Catégories",
+  "empty": "vide",
+  "Field 1": "Champ 1",
+  "Field 2": "Champ 2",
+  "Field 3": "Champ 3",
+  "calc-field-empty-hint": "Copiez un résultat du convertisseur pour remplir ce champ",
+  "calc-result-empty-hint": "Remplissez les champs 1 et 2 et choisissez un opérateur"
 }

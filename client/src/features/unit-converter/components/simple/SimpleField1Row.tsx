@@ -35,6 +35,8 @@ export function SimpleField1Row({ controller, isFlashing }: SimpleField1RowProps
           formatNumberWithSeparators={formatNumberWithSeparators}
           precision={calculatorPrecision}
           testId="calc-field-1"
+          label={t('Field 1')}
+          emptyHint={t('calc-field-empty-hint')}
           preserveSourceUnit={preserveSourceUnit}
         />
       }
