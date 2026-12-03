@@ -79,8 +79,8 @@
     },
     {
       "requirement": "C-2 import direction between roles",
-      "command": null,
-      "enforcement": "manual-review"
+      "command": "npm run lint",
+      "enforcement": "automated"
     },
     {
       "requirement": "C-3 no ambient effects in PURE",
@@ -134,8 +134,8 @@
     },
     {
       "requirement": "C-41 RTL treatment",
-      "command": null,
-      "enforcement": "manual-review"
+      "command": "npm run test:e2e -- tests/e2e/rtl-locale.e2e.ts",
+      "enforcement": "automated"
     },
     {
       "requirement": "C-42, C-43 numeral preference, formatting layer and declared ordering (lint bans zero-argument localeCompare in PURE)",
