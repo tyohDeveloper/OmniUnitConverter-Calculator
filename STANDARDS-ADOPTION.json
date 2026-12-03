@@ -216,6 +216,11 @@
       "requirement": "C-27 exceptions recorded with owner and expiry",
       "command": null,
       "enforcement": "manual-review"
+    },
+    {
+      "requirement": "Adoption record valid for its pinned release (engineering-standards governance/adoption.md, ADR-0006)",
+      "command": "CI job standards-record in .github/workflows/build.yml (tools/validate.mjs --adoption STANDARDS-ADOPTION.json)",
+      "enforcement": "automated"
     }
   ]
 }
