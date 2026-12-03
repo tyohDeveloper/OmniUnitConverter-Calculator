@@ -3,6 +3,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { CommonFieldWidth, RpnBtnWidth } from '@/components/unit-converter/constants';
+import { focusModeSwitch, MODE_SWITCH_ID } from '../focusModeSwitch';
 import type { UseCalculatorControllerReturn } from '@/components/unit-converter/hooks/useCalculatorControllerReturn';
 import type { UseRpnXEditFieldReturn } from '@/components/unit-converter/hooks/useRpnXEditField';
 
@@ -34,13 +35,24 @@ export function RpnHeader({ controller, lockRpnMode, xEdit }: RpnHeaderProps) {
       style={{ gridTemplateColumns: `${CommonFieldWidth} repeat(8, ${RpnBtnWidth})` }}
     >
       <div className="flex items-center justify-between" style={{ width: CommonFieldWidth, maxWidth: CommonFieldWidth }}>
-        <Label
-          data-testid="button-switch-to-simple"
-          className={`text-xs font-mono uppercase text-foreground px-2 py-1 rounded border border-border/30 ${lockRpnMode ? '' : 'cursor-pointer hover:text-accent transition-colors'}`}
-          onClick={lockRpnMode ? undefined : () => switchToSimple()}
-        >
-          {t('CALCULATOR - RPN') + (lockRpnMode ? '' : ' ⇅')}
-        </Label>
+        {lockRpnMode ? (
+          <span
+            data-testid="text-calculator-mode"
+            className="text-xs font-mono uppercase text-foreground px-2 py-1 rounded border border-border/30"
+          >
+            {t('CALCULATOR - RPN')}
+          </span>
+        ) : (
+          <button
+            type="button"
+            id={MODE_SWITCH_ID}
+            data-testid="button-switch-to-simple"
+            className="text-left text-xs font-mono uppercase text-foreground px-2 py-1 rounded border border-border/30 cursor-pointer hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            onClick={() => { switchToSimple(); focusModeSwitch(); }}
+          >
+            {t('CALCULATOR - RPN')}<span aria-hidden="true"> ⇅</span>
+          </button>
+        )}
         <div className="flex items-center gap-1.5">
           <Label className="text-xs text-foreground">{t('Precision')}</Label>
           <Select
