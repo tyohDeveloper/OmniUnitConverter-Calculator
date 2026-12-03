@@ -31,10 +31,12 @@ export function computeDateConversion(input: {
   fromUnit: string;
   toUnit: string;
   language: SupportedLanguage;
+  /** Current moment from the CONTROLLER caller; empty input means its date (C-3, #26). */
+  now: Temporal.ZonedDateTime;
 }): string | null {
   const symbols = resolveCalendarSymbols(input.fromUnit, input.toUnit);
   if (!symbols) return null;
-  const parsed = parseDateInAnyCalendar(input.value.trim(), symbols.from);
+  const parsed = parseDateInAnyCalendar(input.value.trim(), symbols.from, input.now);
   if (!parsed) return null;
   const formatted = formatDateInAnyCalendar(parsed, symbols.to, input.language);
   if (formatted === null) return null;
@@ -53,8 +55,8 @@ function resolveCalendarSymbols(fromUnitId: string, toUnitId: string): { from: s
   return { from: fromUnit.symbol, to: toUnit.symbol };
 }
 
-function parseDateInAnyCalendar(value: string, fromSymbol: string): Temporal.PlainDate | null {
-  const ymd = parseYMD(value);
+function parseDateInAnyCalendar(value: string, fromSymbol: string, now: Temporal.ZonedDateTime): Temporal.PlainDate | null {
+  const ymd = parseYMD(value, now);
   if (!ymd) return null;
   if (fromSymbol === 'julian') return parseJulianYMD(ymd);
   if (fromSymbol === 'revised-julian') return parseRevisedJulianYMD(ymd);
@@ -63,9 +65,9 @@ function parseDateInAnyCalendar(value: string, fromSymbol: string): Temporal.Pla
   } catch { return null; }
 }
 
-function parseYMD(value: string): JulianDate | null {
+function parseYMD(value: string, now: Temporal.ZonedDateTime): JulianDate | null {
   if (value === '') {
-    const t = Temporal.Now.plainDateISO();
+    const t = now.toPlainDate();
     return { year: t.year, month: t.month, day: t.day };
   }
   const match = /^(-?\d{1,6})-(\d{1,2})-(\d{1,2})$/.exec(value);

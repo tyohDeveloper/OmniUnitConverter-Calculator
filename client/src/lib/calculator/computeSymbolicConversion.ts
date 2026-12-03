@@ -1,3 +1,4 @@
+import type { Temporal } from '@/lib/temporal/temporal';
 import { CATEGORY_FAMILIES } from '../units/categoryFamilies';
 import type { UnitCategory } from '../units/unitCategory';
 import type { SupportedLanguage } from '../localization';
@@ -30,12 +31,12 @@ function dispatchByCategory(input: SymbolicConversionInput): string | null {
   switch (input.activeCategory) {
     case 'timezone':
       return computeTimeConversion({
-        value: input.value, fromUnit: input.fromUnit, toUnit: input.toUnit,
+        value: input.value, fromUnit: input.fromUnit, toUnit: input.toUnit, now: input.now,
       });
     case 'date_calendar':
       return computeDateConversion({
         value: input.value, fromUnit: input.fromUnit, toUnit: input.toUnit,
-        language: input.language,
+        language: input.language, now: input.now,
       });
     default:
       return null;
@@ -48,6 +49,8 @@ interface SymbolicConversionInput {
   toUnit: string;
   activeCategory: UnitCategory;
   language: SupportedLanguage;
+  /** Current moment, read by the CONTROLLER caller (C-3, #26). */
+  now: Temporal.ZonedDateTime;
 }
 
 export function computeSymbolicConversion(input: SymbolicConversionInput): string | null {

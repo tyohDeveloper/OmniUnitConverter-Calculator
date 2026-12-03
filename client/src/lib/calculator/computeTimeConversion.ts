@@ -6,7 +6,8 @@ import { CONVERSION_DATA } from '../conversion-data';
  * wall-clock time in another IANA time zone.
  *
  * Input value semantics:
- *   - Empty string: interpreted as "now" (Temporal.Now.instant()).
+ *   - Empty string: interpreted as `now`, the current moment passed in by
+ *     the CONTROLLER caller (C-3: PURE does not read the clock; #26).
  *   - "HH:MM" or "HH:MM:SS": interpreted as that time of day today
  *     in the from-zone. The reference date is today in the from-zone.
  *   - Anything else: null (parse error, no result).
@@ -26,10 +27,11 @@ export function computeTimeConversion(input: {
   value: string;
   fromUnit: string;
   toUnit: string;
+  now: Temporal.ZonedDateTime;
 }): string | null {
   const zones = resolveZoneIds(input.fromUnit, input.toUnit);
   if (!zones) return null;
-  const parsed = parseTimeInput(input.value.trim(), zones.from);
+  const parsed = parseTimeInput(input.value.trim(), zones.from, input.now);
   if (!parsed) return null;
   return formatConverted(parsed.zdt, zones.to, parsed.includeSeconds);
 }
@@ -47,10 +49,10 @@ function resolveZoneIds(fromUnitId: string, toUnitId: string): { from: string; t
 
 // Parses "" (now), "HH:MM", or "HH:MM:SS". Returns a ZonedDateTime in
 // the from-zone and whether the input had seconds.
-function parseTimeInput(value: string, fromZone: string): { zdt: Temporal.ZonedDateTime; includeSeconds: boolean } | null {
+function parseTimeInput(value: string, fromZone: string, now: Temporal.ZonedDateTime): { zdt: Temporal.ZonedDateTime; includeSeconds: boolean } | null {
   try {
     if (value === '') {
-      return { zdt: Temporal.Now.zonedDateTimeISO(fromZone), includeSeconds: false };
+      return { zdt: now.withTimeZone(fromZone), includeSeconds: false };
     }
     const match = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(value);
     if (!match) return null;
@@ -58,7 +60,7 @@ function parseTimeInput(value: string, fromZone: string): { zdt: Temporal.ZonedD
     const m = Number(match[2]);
     const s = match[3] !== undefined ? Number(match[3]) : 0;
     if (h > 23 || m > 59 || s > 59) return null;
-    const today = Temporal.Now.plainDateISO(fromZone);
+    const today = now.withTimeZone(fromZone).toPlainDate();
     const pdt = today.toPlainDateTime({ hour: h, minute: m, second: s });
     const zdt = pdt.toZonedDateTime(fromZone);
     return { zdt, includeSeconds: match[3] !== undefined };
