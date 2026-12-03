@@ -48,7 +48,8 @@ Commands are the repository's actual scripts. "Automated" runs in CI through `np
 | C-19 gating | Composed build fails on first stage | `npm run build` | automated |
 | C-11 function length ≤ 20 | ESLint `max-lines-per-function` on `client/src/**/*.ts` | `npm run lint` | automated |
 | C-12 role file limits | ESLint `max-lines`: `lib/**` 100, hooks and state 150, `*.tsx` 250 | `npm run lint` | automated |
-| C-6, TS-7 one export, no barrels, responsibility names | `omniunit/no-reexport`, `omniunit/no-shape-named-file` | `npm run lint` | automated |
+| C-6 one export per PURE file (E-16) | export counter in `scripts/lint-size.mjs` | `npm run lint:size` | automated |
+| TS-7 no barrels (E-18), responsibility names | `omniunit/no-reexport`, `omniunit/no-shape-named-file` | `npm run lint` | automated |
 | C-2 import direction | `no-restricted-imports` per role in `eslint.config.js` | `npm run lint` | automated |
 | C-3 no ambient effects in PURE | `no-restricted-syntax` for `client/src/lib/**` | `npm run lint` | automated |
 | C-14, C-15 data external, schema-validated | json-integrity suite, unit catalog contract, Zod at load | `npm run test:run` | automated |
@@ -59,7 +60,9 @@ Commands are the repository's actual scripts. "Automated" runs in CI through `np
 | C-24 dependency policy | review | | manual-review |
 | C-26 license inventory | `THIRD_PARTY_LICENSES.md` via license-checker; fails on GPL/AGPL/LGPL-3.0 | `npm run licenses:check` | automated |
 | C-25 mandated bindings | `.architecture-bindings.json`, `scripts/check-bindings.mjs` | `npm run check:bindings` | automated |
-| AX-2, AX-4, AX-7 accessibility | axe-core e2e with committed baseline | `npm run test:e2e -- tests/e2e/accessibility.e2e.ts` | automated |
+| AX-2, AX-7 accessibility, contrast part of AX-4 | axe-core e2e with committed baseline | `npm run test:e2e -- tests/e2e/accessibility.e2e.ts` | automated |
+| AX-4 large text and reduced motion | no e2e test yet | | manual-review |
+| AX-6 localized accessible names (E-20) | | | manual-review |
 | AX-8 screen-reader passes | README pairs; release checklist | | manual-review |
 | VW-4 tokens | review | | manual-review (E-14) |
 | C-27 exceptions | `docs/EXCEPTIONS.md` | | manual-review |
