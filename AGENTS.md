@@ -9,6 +9,8 @@ Standards: `tyohDeveloper/engineering-standards` release 1.3.0.0 (tag `standards
 - Ports used: none. Do not add `fetch`, storage, workers or any PLATFORM-AMBIENT facility without a profile change in the adoption record.
 - Binding: `typescript:application`. Follow hub `standards/bindings/typescript.md` for how each core rule `C-n` is checked. Shell is invocation glue only; Python tooling follows the `tooling` class.
 - Boundaries between bindings have one schema source (C-30). No secrets in code, config, logs or fixtures (C-31).
+- Portability: no components are named under PT-1. Value semantics (PT-5), plain values and errors as values (PT-4), neutral data formats (PT-6) and stable UI and test identifiers (PT-9) are declared in `docs/CODING-STANDARDS.md`.
+- Views: refer to design tokens by name (VW-4; open gap E-14). Keep the AX-7 scan (`tests/e2e/accessibility.e2e.ts`) covering every view and each panel or pane reachable from it, and keep its baseline current.
 
 ## Commands
 
