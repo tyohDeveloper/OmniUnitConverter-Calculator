@@ -260,7 +260,9 @@ export default function UnitConverterApp({ helpOpen, setHelpOpen, sourcesOpen, s
         ))}
       </nav>
 
-      <div className="-mt-1 md:overflow-y-auto md:pr-1 overflow-x-auto">
+      {/* Skip-link target (client/index.html): past the category list, so
+          the converter is one Tab from the link (AX-8 finding F-4, #56). */}
+      <div id="converter-content" tabIndex={-1} className="-mt-1 md:overflow-y-auto md:pr-1 overflow-x-auto outline-none">
         <div className="min-w-max space-y-4">
         <div className="mb-2">
           <div className="flex items-center justify-between">
