@@ -1,4 +1,6 @@
+import { useEffect, useId, useRef } from 'react';
 import { motion } from 'framer-motion';
+import { announce } from '@/components/unit-converter/hooks/announcer';
 import { FIELD_HEIGHT, CommonFieldWidth } from '@/components/unit-converter/constants';
 import type { UseCalculatorControllerReturn } from '@/components/unit-converter/hooks/useCalculatorControllerReturn';
 import type { UseRpnXEditFieldReturn } from '@/components/unit-converter/hooks/useRpnXEditField';
@@ -43,6 +45,28 @@ export function RpnXRegisterRow({ controller, flashRpnResult, lockRpnMode, xEdit
   const { state: appState, inputRef: converterInputRef, customValueInputRef } = useConverterContext();
   const activeTab = appState.uiPrefs.activeTab;
 
+  // X register always shows source/selected unit — it is the active
+  // editing register and always reflects the chosen unit.
+  // preserveSourceUnit only controls the stacked (Y/Z/T) registers.
+  const xVal = rpnStack[3];
+  const useSource = xVal?.originalUnit != null && xVal?.originalValue != null;
+  const xDisplay = useSource
+    ? { formattedValue: formatNumberWithSeparators(xVal!.originalValue!, calculatorPrecision), unitSymbol: xVal!.originalUnit! }
+    : getRpnResultDisplay();
+  const xText = xDisplay?.formattedValue
+    ? [xDisplay.formattedValue, xDisplay.unitSymbol].filter(Boolean).join(' ')
+    : t('empty');
+  const xDescriptionId = useId();
+
+  // Announce X after each stack change (push, operation, drop, undo), not
+  // on load (AX-8 finding F-10, #57).
+  const stackSeen = useRef(rpnStack);
+  useEffect(() => {
+    if (stackSeen.current === rpnStack) return;
+    stackSeen.current = rpnStack;
+    announce({ text: `X: ${xText}` });
+  }, [rpnStack, xText]);
+
   return (
     <div
       className="grid gap-2 items-center"
@@ -54,6 +78,7 @@ export function RpnXRegisterRow({ controller, flashRpnResult, lockRpnMode, xEdit
           type="text"
           autoFocus
           data-testid="rpn-x-input"
+          aria-label="X"
           value={rpnXEditValue}
           onFocus={(e) => e.target.select()}
           onChange={(e) => {
@@ -129,7 +154,8 @@ export function RpnXRegisterRow({ controller, flashRpnResult, lockRpnMode, xEdit
       ) : (
         <motion.button
           type="button"
-          aria-label={t('Edit X register')}
+          aria-label={`X: ${xText}`}
+          aria-describedby={xDescriptionId}
           className="px-3 bg-muted/20 border border-accent/50 rounded-md flex items-center justify-between cursor-text hover:bg-muted/40 active:bg-muted/60 text-left"
           style={{ height: FIELD_HEIGHT, pointerEvents: 'auto' }}
           data-testid="rpn-x-field"
@@ -145,26 +171,13 @@ export function RpnXRegisterRow({ controller, flashRpnResult, lockRpnMode, xEdit
           }}
           transition={{ duration: 0.3 }}
         >
-          {(() => {
-            const xVal = rpnStack[3];
-            // X register always shows source/selected unit — it is the
-            // active editing register and always reflects the chosen unit.
-            // preserveSourceUnit only controls the stacked (Y/Z/T) registers.
-            const useSource = xVal?.originalUnit != null && xVal?.originalValue != null;
-            const display = useSource
-              ? { formattedValue: formatNumberWithSeparators(xVal!.originalValue!, calculatorPrecision), unitSymbol: xVal!.originalUnit! }
-              : getRpnResultDisplay();
-            return (
-              <>
-                <span className="text-sm font-mono text-primary font-bold truncate" data-testid="text-rpn-x-value">
-                  {display?.formattedValue || ''}
-                </span>
-                <span className="text-xs font-mono text-muted-foreground ms-2 shrink-0" data-testid="text-rpn-x-unit">
-                  {display?.unitSymbol || ''}
-                </span>
-              </>
-            );
-          })()}
+          <span className="text-sm font-mono text-primary font-bold truncate" data-testid="text-rpn-x-value">
+            {xDisplay?.formattedValue || ''}
+          </span>
+          <span className="text-xs font-mono text-muted-foreground ms-2 shrink-0" data-testid="text-rpn-x-unit">
+            {xDisplay?.unitSymbol || ''}
+          </span>
+          <span id={xDescriptionId} hidden>{t('Edit X register')}</span>
         </motion.button>
       )}
       <RpnXRegisterSelectors
