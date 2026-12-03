@@ -64,7 +64,7 @@ export function RpnXRegisterSelectors({
             if (rpnXEditing) requestAnimationFrame(() => rpnXInputRef.current?.focus());
           }}
         >
-          <SelectTrigger
+          <SelectTrigger aria-label={t('Prefix')}
             data-testid="select-rpn-result-prefix"
             className={`h-10 text-xs${!prefixEnabled ? ' opacity-40 cursor-not-allowed' : ''}`}
             onMouseDown={(e) => {
@@ -101,7 +101,7 @@ export function RpnXRegisterSelectors({
             if (rpnXEditing) requestAnimationFrame(() => rpnXInputRef.current?.focus());
           }}
         >
-          <SelectTrigger
+          <SelectTrigger aria-label={t('Unit')}
             data-testid="select-rpn-result-unit"
             className="h-10 text-xs"
             onMouseDown={(e) => {
@@ -145,7 +145,7 @@ export function RpnXRegisterSelectors({
   return (
     <>
       <Select value="none" disabled>
-        <SelectTrigger className="h-10 text-xs opacity-50 cursor-not-allowed">
+        <SelectTrigger aria-label={t('Prefix')} className="h-10 text-xs opacity-50 cursor-not-allowed">
           <SelectValue placeholder="-" />
         </SelectTrigger>
         <SelectContent>
@@ -153,7 +153,7 @@ export function RpnXRegisterSelectors({
         </SelectContent>
       </Select>
       <Select value={secondValue} disabled>
-        <SelectTrigger className="h-10 text-xs opacity-50 cursor-not-allowed">
+        <SelectTrigger aria-label={t('Unit')} className="h-10 text-xs opacity-50 cursor-not-allowed">
           <SelectValue placeholder="" />
         </SelectTrigger>
         <SelectContent>

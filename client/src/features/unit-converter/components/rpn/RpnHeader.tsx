@@ -50,7 +50,7 @@ export function RpnHeader({ controller, lockRpnMode, xEdit }: RpnHeaderProps) {
               if (lockRpnMode && rpnXEditing) restoreRpnXFocus();
             }}
           >
-            <SelectTrigger
+            <SelectTrigger aria-label={t('Precision')}
               data-testid="select-rpn-precision"
               className="h-8 w-[50px] text-xs"
               onMouseDown={(e) => {

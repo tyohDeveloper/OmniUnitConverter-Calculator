@@ -45,7 +45,7 @@ export function SimpleResultSelectors({ controller }: SimpleResultSelectorsProps
           value={resultPrefix}
           onValueChange={(val) => setResultPrefix(val)}
         >
-          <SelectTrigger data-testid="select-calc-result-prefix" className="h-10 w-[50px] text-xs shrink-0">
+          <SelectTrigger aria-label={t('Prefix')} data-testid="select-calc-result-prefix" className="h-10 w-[50px] text-xs shrink-0">
             <SelectValue placeholder={t('Prefix')} />
           </SelectTrigger>
           <SelectContent className="max-h-[50vh]">
@@ -60,7 +60,7 @@ export function SimpleResultSelectors({ controller }: SimpleResultSelectorsProps
           value={selectedAlternative.toString()}
           onValueChange={(val) => { setSelectedAlternative(parseInt(val)); setResultPrefix('none'); }}
         >
-          <SelectTrigger data-testid="select-calc-result-unit" className="h-10 flex-1 min-w-0 text-xs">
+          <SelectTrigger aria-label={t('Unit')} data-testid="select-calc-result-unit" className="h-10 flex-1 min-w-0 text-xs">
             <SelectValue placeholder={t('Select SI representation')} />
           </SelectTrigger>
           <SelectContent className="max-h-[50vh]">
@@ -88,7 +88,7 @@ export function SimpleResultSelectors({ controller }: SimpleResultSelectorsProps
   return (
     <>
       <Select value="none" disabled>
-        <SelectTrigger className="h-10 w-[50px] text-xs opacity-50 cursor-not-allowed shrink-0">
+        <SelectTrigger aria-label={t('Prefix')} className="h-10 w-[50px] text-xs opacity-50 cursor-not-allowed shrink-0">
           <SelectValue placeholder="-" />
         </SelectTrigger>
         <SelectContent>
@@ -96,7 +96,7 @@ export function SimpleResultSelectors({ controller }: SimpleResultSelectorsProps
         </SelectContent>
       </Select>
       <Select value={secondValue} disabled>
-        <SelectTrigger className="h-10 flex-1 min-w-0 text-xs opacity-50 cursor-not-allowed">
+        <SelectTrigger aria-label={t('Unit')} className="h-10 flex-1 min-w-0 text-xs opacity-50 cursor-not-allowed">
           <SelectValue placeholder="" />
         </SelectTrigger>
         <SelectContent>

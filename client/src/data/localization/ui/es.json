@@ -141,5 +141,6 @@
   "Sources": "Fuentes",
   "sources-note": "Factores de conversión y relaciones de definición de cada unidad, con un enlace de referencia para cada una. Los enlaces se abren en una pestaña nueva.",
   "Primary": "Principales",
-  "Variants": "Variantes"
+  "Variants": "Variantes",
+  "Language": "Idioma"
 }

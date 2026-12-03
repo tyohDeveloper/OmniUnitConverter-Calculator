@@ -103,7 +103,7 @@ export function ConverterOutputSection({
             }}
             disabled={!toUnitData?.allowPrefixes && !KG_TO_GRAM_UNIT_PAIRS[toUnit]}
           >
-            <SelectTrigger data-testid="select-to-prefix" className="w-[50px] bg-background/30 border-border font-medium disabled:opacity-50 disabled:cursor-not-allowed shrink-0" style={{ height: FIELD_HEIGHT }}>
+            <SelectTrigger aria-label={t('Prefix')} data-testid="select-to-prefix" className="w-[50px] bg-background/30 border-border font-medium disabled:opacity-50 disabled:cursor-not-allowed shrink-0" style={{ height: FIELD_HEIGHT }}>
               <SelectValue placeholder={t('Prefix')} />
             </SelectTrigger>
             <SelectContent position="item-aligned" className="max-h-[50vh]">
@@ -117,7 +117,7 @@ export function ConverterOutputSection({
         )}
 
         <Select value={toUnit} onValueChange={(val) => { setToUnit(val); setToPrefix('none'); }}>
-          <SelectTrigger data-testid="select-to-unit" className="flex-1 min-w-0 bg-background/30 border-border font-medium" style={{ height: FIELD_HEIGHT }}>
+          <SelectTrigger aria-label={t('Unit')} data-testid="select-to-unit" className="flex-1 min-w-0 bg-background/30 border-border font-medium" style={{ height: FIELD_HEIGHT }}>
             <span data-testid="display-to-unit-name" className="truncate"><SelectValue placeholder={t('Unit')} /></span>
           </SelectTrigger>
           <SelectContent position="item-aligned" className="max-h-[50vh]">

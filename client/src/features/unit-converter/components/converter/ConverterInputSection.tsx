@@ -81,7 +81,7 @@ export function ConverterInputSection({ controller, flash, categoryData, filtere
               onOpenChange={(open) => { if (!open) refocusInput(); }}
               disabled={!fromUnitData?.allowPrefixes && !KG_TO_GRAM_UNIT_PAIRS[fromUnit]}
             >
-              <SelectTrigger data-testid="select-from-prefix" className="w-[50px] bg-background/30 border-border font-medium disabled:opacity-50 disabled:cursor-not-allowed shrink-0" style={{ height: FIELD_HEIGHT }}>
+              <SelectTrigger aria-label={t('Prefix')} data-testid="select-from-prefix" className="w-[50px] bg-background/30 border-border font-medium disabled:opacity-50 disabled:cursor-not-allowed shrink-0" style={{ height: FIELD_HEIGHT }}>
                 <SelectValue placeholder={t('Prefix')} />
               </SelectTrigger>
               <SelectContent position="item-aligned" className="max-h-[50vh]">
@@ -99,7 +99,7 @@ export function ConverterInputSection({ controller, flash, categoryData, filtere
             onValueChange={(val) => { setFromUnit(val); setFromPrefix('none'); refocusInput(); }}
             onOpenChange={(open) => { if (!open) refocusInput(); }}
           >
-            <SelectTrigger data-testid="select-from-unit" className="flex-1 min-w-0 bg-background/30 border-border font-medium" style={{ height: FIELD_HEIGHT }}>
+            <SelectTrigger aria-label={t('Unit')} data-testid="select-from-unit" className="flex-1 min-w-0 bg-background/30 border-border font-medium" style={{ height: FIELD_HEIGHT }}>
               <span data-testid="display-from-unit-name" className="truncate"><SelectValue placeholder={t('Unit')} /></span>
             </SelectTrigger>
             <SelectContent position="item-aligned" className="max-h-[50vh]">

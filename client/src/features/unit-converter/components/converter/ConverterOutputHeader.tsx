@@ -39,7 +39,7 @@ export function ConverterOutputHeader({ controller }: ConverterOutputHeaderProps
               onValueChange={(val) => { setPrecision(parseInt(val)); refocusInput(); }}
               onOpenChange={(open) => { if (!open) refocusInput(); }}
             >
-              <SelectTrigger data-testid="select-precision" className="h-10 w-[70px] text-xs">
+              <SelectTrigger aria-label={t('Precision')} data-testid="select-precision" className="h-10 w-[70px] text-xs">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent align="end">

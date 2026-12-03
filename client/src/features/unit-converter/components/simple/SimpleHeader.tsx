@@ -45,7 +45,7 @@ export function SimpleHeader({ controller }: SimpleHeaderProps) {
             value={calculatorPrecision.toString()}
             onValueChange={(val) => setCalculatorPrecision(parseInt(val))}
           >
-            <SelectTrigger data-testid="select-calc-precision" className="h-8 w-[50px] text-xs">
+            <SelectTrigger aria-label={t('Precision')} data-testid="select-calc-precision" className="h-8 w-[50px] text-xs">
               <SelectValue />
             </SelectTrigger>
             <SelectContent align="end">
