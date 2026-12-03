@@ -24,8 +24,7 @@ interface ConverterOutputSectionProps {
  * The "To" side of the converter: result display + prefix dropdown +
  * unit dropdown + base-factor / SI-base display buttons. Mirror-image
  * (but not identical) to ConverterInputSection — the output side has a
- * copyable display (not an editable input), and its selectors don't
- * trigger refocusInput.
+ * copyable display (not an editable input).
  */
 export function ConverterOutputSection({
   controller, flash, categoryData, toFilteredUnits,

@@ -21,7 +21,6 @@ export function ConverterOutputHeader({ controller }: ConverterOutputHeaderProps
     activeCategory,
     precision, setPrecision,
     comparisonMode, setComparisonMode,
-    refocusInput,
     t,
   } = controller;
 
@@ -36,8 +35,7 @@ export function ConverterOutputHeader({ controller }: ConverterOutputHeaderProps
             <Label className="text-xs text-muted-foreground">{t('Precision')}</Label>
             <Select
               value={precision.toString()}
-              onValueChange={(val) => { setPrecision(parseInt(val)); refocusInput(); }}
-              onOpenChange={(open) => { if (!open) refocusInput(); }}
+              onValueChange={(val) => { setPrecision(parseInt(val)); }}
             >
               <SelectTrigger aria-label={t('Precision')} data-testid="select-precision" className="h-10 w-[70px] text-xs">
                 <SelectValue />
