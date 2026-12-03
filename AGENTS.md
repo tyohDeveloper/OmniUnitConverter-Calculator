@@ -1,6 +1,6 @@
 # Agent Contract: OmniUnit
 
-Standards: `tyohDeveloper/engineering-standards` release 1.2.1.0 (tag `standards-1.2.1.0`). Read `docs/CODING-STANDARDS.md` first; it maps roles to paths and rules to commands. Do not edit it to change a rule; propose in the hub.
+Standards: `tyohDeveloper/engineering-standards` release 1.3.0.0 (tag `standards-1.3.0.0`). Read `docs/CODING-STANDARDS.md` first; it maps roles to paths and rules to commands. Do not edit it to change a rule; propose in the hub. A problem in this application is an issue here; a problem in the standard is a hub issue that may link this one (hub ADR-0006).
 
 ## Delivery profile directives
 
