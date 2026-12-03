@@ -58,17 +58,22 @@
       "enforcement": "automated"
     },
     {
-      "requirement": "C-11 function length (20 lines)",
+      "requirement": "C-11 function length (20 lines; E-8)",
       "command": "npm run lint",
       "enforcement": "automated"
     },
     {
-      "requirement": "C-12 role file limits (PURE 100, STATE/CONTROLLER 150, VIEW 250)",
+      "requirement": "C-12 role file limits (PURE 100, STATE/CONTROLLER 150, VIEW 250; E-9, E-15)",
       "command": "npm run lint",
       "enforcement": "automated"
     },
     {
-      "requirement": "C-6 one export per file; TS-7 no barrels; name for responsibility",
+      "requirement": "C-6 one export per file (PURE, all of client/src/lib; E-16)",
+      "command": "npm run lint:size",
+      "enforcement": "automated"
+    },
+    {
+      "requirement": "TS-7 no barrels (E-18); C-6 name for responsibility",
       "command": "npm run lint",
       "enforcement": "automated"
     },
@@ -168,14 +173,24 @@
       "enforcement": "automated"
     },
     {
-      "requirement": "AX-2, AX-4 accessible names and reduced motion",
+      "requirement": "AX-2 accessible names, roles and states (axe rules)",
       "command": "npm run test:e2e -- tests/e2e/accessibility.e2e.ts",
       "enforcement": "automated"
     },
     {
-      "requirement": "AX-6 RTL locale",
+      "requirement": "AX-4 text size, contrast and reduced motion (contrast is checked by the AX-7 scan; no large-text or reduced-motion test)",
+      "command": null,
+      "enforcement": "manual-review"
+    },
+    {
+      "requirement": "AX-6 RTL treatment (C-41) in an RTL locale",
       "command": "npm run test:e2e -- tests/e2e/rtl-locale.e2e.ts",
       "enforcement": "automated"
+    },
+    {
+      "requirement": "AX-6 localized accessible names (E-20)",
+      "command": null,
+      "enforcement": "manual-review"
     },
     {
       "requirement": "AX-8 screen-reader passes (browser and screen-reader pairs in README)",
