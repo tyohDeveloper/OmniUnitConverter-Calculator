@@ -183,7 +183,7 @@
       "enforcement": "automated"
     },
     {
-      "requirement": "AX-3 Tab order: Tab from the converter input reaches the calculator mode switch, is not pulled back to the input, and skips the hidden pane",
+      "requirement": "AX-3 Tab order: Tab from the converter input reaches the calculator mode switch, is not pulled back to the input, and skips the hidden pane; selects keep focus after a choice or Escape, and the skip link passes the category list (#56)",
       "command": "npm run test:e2e -- tests/e2e/tab-order.e2e.ts",
       "enforcement": "automated"
     },
