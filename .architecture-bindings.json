@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "description": "Bindings (engineering-standards C-25; predecessor baseline §18.2, §18.3): standing policy, separate from docs/EXCEPTIONS.md. Each entry has an owner, a policy reference and an annual review date; entries do not expire. npm run check:bindings checks each entry against package-lock.json and the source imports and fails on any mismatch.",
+  "bindings": [
+    {
+      "id": "BND-0001",
+      "capability": "Date and time (C-16, PT-5)",
+      "authority": "team-editable",
+      "owner": "@tyohDeveloper",
+      "policyReference": "C-16 and C-25; Temporal through one app-owned import path (client/src/lib/temporal/temporal.ts); docs/tasks/temporal-date-category.md",
+      "reviewOn": "2027-12-03",
+      "targets": [
+        {
+          "target": "browser",
+          "specifier": "temporal-polyfill/full",
+          "package": "temporal-polyfill",
+          "version": "1.0.3",
+          "integrity": "sha512-U8vuzZBc+dfMIfl8wXWcedfI7AJCxJjjVBIRpJUvIz5+UAp555UJDHguKsfZqHWaHRSdVUThm7mqqIWhN/xPBQ==",
+          "importedBy": ["client/src/lib/temporal/temporal.ts"]
+        }
+      ]
+    }
+  ],
+  "notMandated": {
+    "identifiers": "No UUIDs or other generated identifiers (C-16).",
+    "numerics": "Native IEEE 754 binary64 numbers; no numeric library (PT-5).",
+    "localeFormatting": "Built-in Intl through client/src/lib/formatting.ts with the locale passed in (C-43); no package."
+  }
+}
