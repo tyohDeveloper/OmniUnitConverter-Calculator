@@ -142,5 +142,20 @@
   "sources-note": "Factores de conversión y relaciones de definición de cada unidad, con un enlace de referencia para cada una. Los enlaces se abren en una pestaña nueva.",
   "Primary": "Principales",
   "Variants": "Variantes",
-  "Language": "Idioma"
+  "Language": "Idioma",
+  "Help": "Ayuda",
+  "Open help": "Abrir ayuda",
+  "Close help": "Cerrar ayuda",
+  "Open sources": "Abrir fuentes",
+  "Close sources": "Cerrar fuentes",
+  "Version": "Versión",
+  "Main tabs": "Pestañas principales",
+  "Swap units": "Intercambiar unidades",
+  "Copy result": "Copiar resultado",
+  "Copy base factor": "Copiar factor base",
+  "Copy SI base units": "Copiar unidades básicas del SI",
+  "Copy conversion ratio": "Copiar relación de conversión",
+  "Edit X register": "Editar registro X",
+  "Notification": "Notificación",
+  "Notifications ({hotkey})": "Notificaciones ({hotkey})"
 }

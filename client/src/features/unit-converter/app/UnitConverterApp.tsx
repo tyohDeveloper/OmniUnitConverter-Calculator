@@ -490,12 +490,12 @@ export default function UnitConverterApp({ helpOpen, setHelpOpen, sourcesOpen, s
 
       {/* Help and sources panels: modal dialogs (#33). */}
       {helpOpen && (
-        <OverlayDialog name={t('Help')} closeLabel="Close help" testIds={{ backdrop: { 'data-testid': 'backdrop-help' }, panel: { 'data-testid': 'panel-help' }, close: { 'data-testid': 'button-close-help' } }} widthClass="max-w-2xl" onClose={() => setHelpOpen(false)}>
+        <OverlayDialog name={t('Help')} closeLabel={t('Close help')} testIds={{ backdrop: { 'data-testid': 'backdrop-help' }, panel: { 'data-testid': 'panel-help' }, close: { 'data-testid': 'button-close-help' } }} widthClass="max-w-2xl" onClose={() => setHelpOpen(false)}>
           <HelpSection t={t} language={language} />
         </OverlayDialog>
       )}
       {sourcesOpen && (
-        <OverlayDialog name={t('Sources')} closeLabel="Close sources" testIds={{ backdrop: { 'data-testid': 'backdrop-sources' }, panel: { 'data-testid': 'panel-sources' }, close: { 'data-testid': 'button-close-sources' } }} widthClass="max-w-3xl" onClose={() => setSourcesOpen(false)}>
+        <OverlayDialog name={t('Sources')} closeLabel={t('Close sources')} testIds={{ backdrop: { 'data-testid': 'backdrop-sources' }, panel: { 'data-testid': 'panel-sources' }, close: { 'data-testid': 'button-close-sources' } }} widthClass="max-w-3xl" onClose={() => setSourcesOpen(false)}>
           <SourcesSection t={t} language={language} />
         </OverlayDialog>
       )}

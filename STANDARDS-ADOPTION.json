@@ -203,9 +203,9 @@
       "enforcement": "automated"
     },
     {
-      "requirement": "AX-6 localized accessible names (E-20)",
-      "command": null,
-      "enforcement": "manual-review"
+      "requirement": "AX-6 localized accessible names (closed E-20)",
+      "command": "npm run test:e2e -- tests/e2e/localized-names.e2e.ts",
+      "enforcement": "automated"
     },
     {
       "requirement": "AX-8 screen-reader passes (pairs in README; checklist docs/accessibility/screen-reader-pass.md; one receipt per release tier in docs/accessibility/passes/)",
