@@ -32,7 +32,7 @@ export function SimpleCalculatorPane({ controller, flash }: SimpleCalculatorPane
   const { calculatorMode } = controller;
 
   return (
-    <Card className="w-full p-6 bg-card border-border/50">
+    <Card className="w-full p-6 bg-card border-border/50" data-testid="panel-calculator">
       {calculatorMode === 'simple' && <SimpleHeader controller={controller} />}
 
       {/* Fixed-height container to prevent flicker on mode switch */}

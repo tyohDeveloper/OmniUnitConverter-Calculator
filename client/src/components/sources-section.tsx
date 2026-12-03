@@ -44,7 +44,7 @@ export default function SourcesSection({ t, language }: SourcesSectionProps) {
           <Label className="text-xs font-mono uppercase text-muted-foreground">
             {t("Sources")}
           </Label>
-          <p className="text-xs text-muted-foreground/70 leading-relaxed">
+          <p className="text-xs text-muted-foreground leading-relaxed">
             {t("sources-note")}
           </p>
         </div>
@@ -72,7 +72,7 @@ export default function SourcesSection({ t, language }: SourcesSectionProps) {
                           href={u.sourceUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="underline text-muted-foreground hover:text-foreground"
+                          className="inline-flex items-center min-h-6 underline text-muted-foreground hover:text-foreground"
                           data-testid={`sources-link-${cat.id}-${u.id}`}
                         >
                           {linkLabel(u.sourceUrl)}
