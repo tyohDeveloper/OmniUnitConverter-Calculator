@@ -13,6 +13,7 @@ import { ClipboardPaste } from 'lucide-react';
 import { testId } from '@/lib/test-utils';
 import HelpSection from '@/components/help-section';
 import SourcesSection from '@/components/sources-section';
+import { OverlayDialog } from '../components/OverlayDialog';
 import { FIELD_HEIGHT, ISO_LANGUAGES } from '@/components/unit-converter/constants';
 import { dimensionsToExponents } from '@/lib/units/dimensionsToExponents';
 import { CATEGORY_DEFAULTS } from '@/lib/units/categoryDefaults';
@@ -486,52 +487,16 @@ export default function UnitConverterApp({ helpOpen, setHelpOpen, sourcesOpen, s
         </div>
       </div>
 
-      {/* Help overlay panel */}
+      {/* Help and sources panels: modal dialogs (#33). */}
       {helpOpen && (
-        <div
-          className="fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4"
-          onClick={(e) => { if (e.target === e.currentTarget) setHelpOpen(false); }}
-          data-testid="backdrop-help"
-        >
-          <div
-            className="relative bg-card border border-border rounded-lg w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-xl"
-            data-testid="panel-help"
-          >
-            <button
-              onClick={() => setHelpOpen(false)}
-              data-testid="button-close-help"
-              aria-label="Close help"
-              className="absolute top-3 right-3 w-7 h-7 flex items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors text-lg leading-none"
-            >
-              ×
-            </button>
-            <HelpSection t={t} language={language} />
-          </div>
-        </div>
+        <OverlayDialog name={t('Help')} closeLabel="Close help" testIds={{ backdrop: { 'data-testid': 'backdrop-help' }, panel: { 'data-testid': 'panel-help' }, close: { 'data-testid': 'button-close-help' } }} widthClass="max-w-2xl" onClose={() => setHelpOpen(false)}>
+          <HelpSection t={t} language={language} />
+        </OverlayDialog>
       )}
-
-      {/* Sources overlay panel */}
       {sourcesOpen && (
-        <div
-          className="fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4"
-          onClick={(e) => { if (e.target === e.currentTarget) setSourcesOpen(false); }}
-          data-testid="backdrop-sources"
-        >
-          <div
-            className="relative bg-card border border-border rounded-lg w-full max-w-3xl max-h-[85vh] overflow-y-auto shadow-xl"
-            data-testid="panel-sources"
-          >
-            <button
-              onClick={() => setSourcesOpen(false)}
-              data-testid="button-close-sources"
-              aria-label="Close sources"
-              className="absolute top-3 right-3 w-7 h-7 flex items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors text-lg leading-none"
-            >
-              ×
-            </button>
-            <SourcesSection t={t} language={language} />
-          </div>
-        </div>
+        <OverlayDialog name={t('Sources')} closeLabel="Close sources" testIds={{ backdrop: { 'data-testid': 'backdrop-sources' }, panel: { 'data-testid': 'panel-sources' }, close: { 'data-testid': 'button-close-sources' } }} widthClass="max-w-3xl" onClose={() => setSourcesOpen(false)}>
+          <SourcesSection t={t} language={language} />
+        </OverlayDialog>
       )}
     </div>
   );
