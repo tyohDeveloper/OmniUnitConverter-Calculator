@@ -157,5 +157,8 @@
   "Copy conversion ratio": "复制换算比",
   "Edit X register": "编辑 X 寄存器",
   "Notification": "通知",
-  "Notifications ({hotkey})": "通知 ({hotkey})"
+  "Notifications ({hotkey})": "通知 ({hotkey})",
+  "Copied": "已复制",
+  "Pasted": "已粘贴",
+  "Units swapped": "已交换单位"
 }

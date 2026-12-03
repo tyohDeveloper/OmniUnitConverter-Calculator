@@ -157,5 +157,8 @@
   "Copy conversion ratio": "변환 비율 복사",
   "Edit X register": "X 레지스터 편집",
   "Notification": "알림",
-  "Notifications ({hotkey})": "알림 ({hotkey})"
+  "Notifications ({hotkey})": "알림 ({hotkey})",
+  "Copied": "복사됨",
+  "Pasted": "붙여넣음",
+  "Units swapped": "단위를 바꿈"
 }

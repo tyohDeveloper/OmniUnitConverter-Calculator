@@ -3,6 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/home";
 import { ConverterProvider } from "@/components/unit-converter/context/ConverterContext";
+import { LiveAnnouncer } from "@/features/unit-converter/components/LiveAnnouncer";
 
 // Single page, no routing: the artifact must render from any URL path
 // (file://, a hosted sub-path, or the apex), so nothing depends on location.
@@ -15,6 +16,7 @@ function App() {
         <ConverterProvider>
           <Toaster />
           <Home />
+          <LiveAnnouncer />
         </ConverterProvider>
       </TooltipProvider>
     </MotionConfig>

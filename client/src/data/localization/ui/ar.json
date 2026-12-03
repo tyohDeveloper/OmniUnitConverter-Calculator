@@ -157,5 +157,8 @@
   "Copy conversion ratio": "نسخ نسبة التحويل",
   "Edit X register": "تحرير السجل X",
   "Notification": "إشعار",
-  "Notifications ({hotkey})": "الإشعارات ({hotkey})"
+  "Notifications ({hotkey})": "الإشعارات ({hotkey})",
+  "Copied": "تم النسخ",
+  "Pasted": "تم اللصق",
+  "Units swapped": "تم تبديل الوحدات"
 }
