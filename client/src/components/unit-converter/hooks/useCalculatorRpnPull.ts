@@ -82,7 +82,6 @@ function doPullFromPane(a: UseCalculatorRpnPullArgs): void {
  */
 export function useCalculatorRpnPull(args: UseCalculatorRpnPullArgs) {
   const pullFromPane = useCallback(() => doPullFromPane(args),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [args.activeTab, args.result, args.activeCategory, args.toUnit, args.toPrefix, args.directValue,
      args.buildDirectDimensions, args.parseNumberWithFormat, args.saveRpnStackForUndo, args.setRpnStack,
      args.setRpnResultPrefixRaw, args.setRpnSelectedAlternativeRaw, args.triggerFlashRpnResult, args.generateSIRepresentations]);

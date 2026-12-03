@@ -72,7 +72,6 @@ function doApplyRpnBinary(args: UseCalculatorRpnOpsArgs, op: RpnBinaryOp): void 
 export function useCalculatorRpnOps(args: UseCalculatorRpnOpsArgs) {
   const { rpnStack } = args;
   const applyRpnUnary = useCallback((op: RpnUnaryOp) => doApplyRpnUnary(args, op),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [args.rpnStack, args.calculatorPrecision, args.saveRpnStackForUndo, args.setLastX, args.setRpnStack, args.setRpnResultPrefixRaw, args.setRpnSelectedAlternativeRaw, args.triggerFlashRpnResult]);
   const canApplyRpnBinary = useCallback((op: RpnBinaryOp): boolean => {
     const y = rpnStack[2]; const x = rpnStack[3];
@@ -80,7 +79,6 @@ export function useCalculatorRpnOps(args: UseCalculatorRpnOpsArgs) {
     return canAddSubtractUnits(op, y, x);
   }, [rpnStack]);
   const applyRpnBinary = useCallback((op: RpnBinaryOp) => doApplyRpnBinary(args, op),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [args.rpnStack, args.saveRpnStackForUndo, args.setLastX, args.setRpnStack, args.setRpnResultPrefixRaw, args.setRpnSelectedAlternativeRaw, args.triggerFlashRpnResult]);
   return { applyRpnUnary, canApplyRpnBinary, applyRpnBinary };
 }

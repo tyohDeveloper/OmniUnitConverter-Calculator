@@ -43,7 +43,6 @@ async function doPasteToRpnStack(args: UseCalculatorRpnPasteArgs): Promise<void>
 export function useCalculatorRpnPaste(args: UseCalculatorRpnPasteArgs) {
   const pasteToRpnStack = useCallback(
     () => doPasteToRpnStack(args),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [args.saveRpnStackForUndo, args.setRpnStack, args.setRpnResultPrefixRaw, args.setRpnSelectedAlternativeRaw, args.generateSIRepresentations],
   );
   return { pasteToRpnStack };

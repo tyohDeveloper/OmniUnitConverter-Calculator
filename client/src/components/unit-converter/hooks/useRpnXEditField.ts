@@ -101,7 +101,7 @@ export function useRpnXEditField(controller: UseCalculatorControllerReturn, lock
     setRpnXEditValue(text);
     committedXTextRef.current = text;
     restoreRpnXFocus();
-  }, [rpnStack]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [rpnStack]);
 
   // Commit the current X edit value into the X register. Returns true if a
   // commit happened. Entry construction is shared with Smart Paste
@@ -166,7 +166,7 @@ export function useRpnXEditField(controller: UseCalculatorControllerReturn, lock
     });
     if (!result) return;
     setRpnXEditValue(result.newUnitSymbol ? `${result.newNumber} ${result.newUnitSymbol}` : String(result.newNumber));
-  }, [rpnResultPrefix, rpnSelectedAlternative]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [rpnResultPrefix, rpnSelectedAlternative]);
 
   return {
     rpnXInputRef, suppressXBlurRef, committedXTextRef, enterCommitKeepFocusRef,
