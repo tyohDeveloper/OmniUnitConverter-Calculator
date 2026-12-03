@@ -74,7 +74,7 @@ Commands are the repository's actual scripts. "Automated" runs in CI through `np
 | C-39 dead-key guard | json-integrity "orphaned en.json key" test with allowlist | `npm run test:run` | automated |
 | C-40 build-time pruning | `scripts/vite-plugin-prune-translations.ts`; verifier | `npm run build:bundle`, `npm run verify:build` | automated |
 | C-41 RTL | unit tests on compound ordering; no e2e RTL scenario | | manual-review (E-7) |
-| C-42, C-43 numeral preference, formatting layer | `tests/formatting.test.ts`, `tests/regional-counting-suffix.test.ts` | `npm run test:run` | automated |
+| C-42, C-43 numeral preference, formatting layer, declared ordering | `tests/formatting.test.ts`, `tests/regional-counting-suffix.test.ts`, `tests/ordering.test.ts`; `no-restricted-syntax` bans zero-argument `localeCompare` in PURE | `npm run test:run`, `npm run lint` | automated |
 | C-45 to C-48 registry, proven-equal, markers, ordering | `tests/conversion-functions.test.ts`, `tests/duplicateSymbolOrdering.test.ts`, catalog contract | `npm run test:run` | automated |
 | C-49 source citation | `tests/sources.test.ts`; sources view | `npm run test:run` | automated + review |
 | Artifact contract §1–§5 | `scripts/minify-artifact.mjs`, `scripts/verify-build.mjs` | `npm run minify:artifact && npm run verify:build` | automated |

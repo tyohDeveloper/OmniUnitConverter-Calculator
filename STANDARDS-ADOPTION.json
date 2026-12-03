@@ -138,8 +138,8 @@
       "enforcement": "manual-review"
     },
     {
-      "requirement": "C-42, C-43 numeral preference and formatting layer",
-      "command": "npm run test:run -- tests/formatting.test.ts tests/regional-counting-suffix.test.ts",
+      "requirement": "C-42, C-43 numeral preference, formatting layer and declared ordering (lint bans zero-argument localeCompare in PURE)",
+      "command": "npm run test:run -- tests/formatting.test.ts tests/regional-counting-suffix.test.ts tests/ordering.test.ts && npm run lint",
       "enforcement": "automated"
     },
     {

@@ -284,6 +284,7 @@ export default tseslint.config(
         { selector: "CallExpression[callee.name='fetch']", message: 'C-3: no network in PURE.' },
         { selector: "MemberExpression[object.name=/^(localStorage|sessionStorage|navigator|document|window|location|history|performance|crypto)$/]", message: 'C-3: no ambient browser state in PURE; pass values in.' },
         { selector: "CallExpression[callee.name=/^(setTimeout|setInterval|requestAnimationFrame)$/]", message: 'C-3: no timers in PURE.' },
+        { selector: "CallExpression[callee.property.name='localeCompare'][arguments.length<2]", message: 'C-43: no ambient locale in PURE; use lib/ordering/ or pass a locale.' },
       ],
     },
   },
