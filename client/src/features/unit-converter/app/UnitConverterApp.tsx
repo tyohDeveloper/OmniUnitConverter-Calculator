@@ -222,7 +222,7 @@ export default function UnitConverterApp({ helpOpen, setHelpOpen, sourcesOpen, s
 
   return (
     <div className="w-full max-w-[1400px] mx-auto p-4 md:pl-4 md:pr-8 md:pb-0 md:pt-1 grid md:grid-cols-[260px_1fr] gap-8 md:gap-4 md:h-full md:overflow-hidden">
-      <nav inert={activeTab !== 'converter'} className={`space-y-2 overflow-y-auto pe-2 -mt-1 pt-1 transition-opacity ${activeTab !== 'converter' ? 'opacity-40 pointer-events-none' : ''}`}>
+      <nav aria-label={t('Categories')} inert={activeTab !== 'converter'} className={`space-y-2 overflow-y-auto pe-2 -mt-1 pt-1 transition-opacity ${activeTab !== 'converter' ? 'opacity-40 pointer-events-none' : ''}`}>
         {CATEGORY_GROUPS.map((group) => (
           <div key={group.name} className="space-y-1">
             <h2 className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground/80 px-2 font-bold">{t(group.name)}</h2>
@@ -239,6 +239,7 @@ export default function UnitConverterApp({ helpOpen, setHelpOpen, sourcesOpen, s
                       setInputValue(defaultInputValueForCategory(cat.id as UnitCategory, Temporal.Now.zonedDateTimeISO()));
                     }}
                     disabled={activeTab !== 'converter'}
+                    aria-current={isSelected ? 'true' : undefined}
                     data-testid={`display-category-${cat.id}`}
                     data-category-id={cat.id}
                     className={`w-full text-start px-3 py-[1px] rounded-sm text-xs font-medium transition-all duration-200 border-s-2 flex items-center justify-between group ${
