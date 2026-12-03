@@ -1,6 +1,6 @@
 # Standards pilot: draft 1.2.0.0
 
-Status: closed 2026-12-03, when the owner approved release 1.2.0.0 and ended the hub pilot early; this application then adopted 1.2.0.0. Owner: David Hoyt.
+Status: closed 2026-12-03, when the owner approved release 1.2.0.0 and ended the hub pilot early; this application then adopted 1.2.1.0. Owner: David Hoyt.
 
 This application is a pilot application for draft engineering standards 1.2.0.0, under the hub's [pilot plan](https://github.com/tyohDeveloper/engineering-standards/blob/1353c7866b27b5fad8e3b4b14fe7a7684e3a35e3/docs/pilots/1.2.0.0-pilot.md) (decision D10). The pilot tests the draft rules; it does not make them binding here.
 

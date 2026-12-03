@@ -1,12 +1,12 @@
 # Adopted Coding Standards
 
-> **Source of truth.** `tyohDeveloper/engineering-standards`, release `1.2.0.0` (tag `standards-1.2.0.0`, commit `f13ac6e3584a4e1fdc93eb6b1e91b360269c5971`). If this copy and the tagged release disagree, the release wins. Do not amend this file to propose a standards change; open a proposal in the hub.
+> **Source of truth.** `tyohDeveloper/engineering-standards`, release `1.2.1.0` (tag `standards-1.2.1.0`, commit `2152a128c06e7652583e2178fbd4fe0b48e97713`). If this copy and the tagged release disagree, the release wins. Do not amend this file to propose a standards change; open a proposal in the hub.
 
 Adoption record: [`STANDARDS-ADOPTION.json`](../STANDARDS-ADOPTION.json). Exceptions: [`EXCEPTIONS.md`](EXCEPTIONS.md). Predecessor policy (v2.2 portable edition, superseded): [`standards/portable-v2.2.md`](standards/portable-v2.2.md), retained unchanged for history.
 
 ## Retrieval step
 
-The complete applicable policy is the following documents at tag `standards-1.2.0.0`. Agents and reviewers load them from the hub; this repository does not carry a copy.
+The complete applicable policy is the following documents at tag `standards-1.2.1.0`. Agents and reviewers load them from the hub; this repository does not carry a copy.
 
 | Document | Governs here |
 |---|---|
