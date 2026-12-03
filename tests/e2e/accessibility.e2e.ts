@@ -11,12 +11,19 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const TABS = ['tab-converter', 'tab-custom', 'tab-rpn'];
 
 type Entry = { tab: string; rule: string; target: string; owner: string; expires: string; reason: string };
-type Baseline = { schemaVersion: number; entries: Entry[] };
+type Baseline = { schemaVersion: number; checker: { package: string; version: string; axeCore: string }; entries: Entry[] };
 
 const baseline: Baseline = JSON.parse(
   fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'accessibility-baseline.json'), 'utf8'),
 );
 const key = (tab: string, rule: string, target: string) => `${tab} ${rule} ${target}`;
+
+test('baseline records the installed checker version', () => {
+  const version = (pkg: string) =>
+    JSON.parse(fs.readFileSync(path.join(process.cwd(), 'node_modules', pkg, 'package.json'), 'utf8')).version;
+  expect(version('@axe-core/playwright')).toBe(baseline.checker.version);
+  expect(version('axe-core')).toBe(baseline.checker.axeCore);
+});
 
 test('baseline entries have an owner and an unexpired review date', () => {
   const today = new Date().toISOString().slice(0, 10);

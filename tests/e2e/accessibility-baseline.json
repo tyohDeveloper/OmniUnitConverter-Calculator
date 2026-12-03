@@ -1,6 +1,11 @@
 {
   "schemaVersion": 1,
   "description": "AX-7 baseline: axe-core violations present at adoption of engineering-standards 1.2.0.0, named by docs/EXCEPTIONS.md (E-12, E-13). tests/e2e/accessibility.e2e.ts fails on any violation not listed here, on a listed violation that no longer occurs, and on an entry past its expiry.",
+  "checker": {
+    "package": "@axe-core/playwright",
+    "version": "4.14.1",
+    "axeCore": "4.14.1"
+  },
   "entries": [
     {
       "tab": "tab-converter",
