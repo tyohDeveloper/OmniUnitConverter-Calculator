@@ -1,6 +1,6 @@
 # Standards Exceptions
 
-Policy: `tyohDeveloper/engineering-standards` release 1.0.0.0. Rule C-27: every departure has a rule, reason, owner and review date. Review dates are checked at each architecture review; an expired entry is a finding.
+Policy: `tyohDeveloper/engineering-standards` release 1.2.1.0. Rule C-27: every departure has a rule, reason, owner and review date. Review dates are checked at each architecture review; an expired entry is a finding.
 
 | ID | Rule | Gap | Reason | Owner | Review by |
 |---|---|---|---|---|---|
@@ -9,6 +9,7 @@ Policy: `tyohDeveloper/engineering-standards` release 1.0.0.0. Rule C-27: every 
 | E-9 | C-12 VIEW file limit | One legacy top-level view exceeds 250 lines (per-file override in `eslint.config.js`) | Pre-dates the standards; extraction pass pending | David Hoyt | 2027-04-30 |
 | E-12 | AX-1 (WCAG 2.2 SC 2.5.8 target size) | 29 category navigation buttons are under 24 by 24 CSS px without spacing | Listed in the AX-7 baseline; needs a navigation layout change | David Hoyt | 2027-04-30 |
 | E-13 | AX-2 (WCAG 2.2 SC 2.5.3 label in name) | 7 copy and result buttons have an `aria-label` that does not contain their visible text | Listed in the AX-7 baseline; needs per-button label changes | David Hoyt | 2027-04-30 |
+| E-14 | VW-4 design tokens | `client/src/index.css` mixes custom properties with Tailwind imports and base styles; about 30 literal colors and 5 Tailwind palette classes remain in `client/src` | Move literals into tokens and the custom properties into a token-only stylesheet | David Hoyt | 2027-04-30 |
 
 ## Accessibility baseline (AX-7)
 

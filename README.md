@@ -20,6 +20,14 @@ Use it offline: download `index.html` from the latest [release](https://github.c
 
 ---
 
+## Accessibility
+
+Target: WCAG 2.2 Level AA (engineering-standards AX-1).
+
+- Automated: axe-core runs on every tab in CI (`tests/e2e/accessibility.e2e.ts`). Known violations are listed in a baseline with an owner and review date: small category buttons (WCAG 2.5.8, exception E-12) and buttons whose accessible name does not contain their visible text (WCAG 2.5.3, E-13). Colour contrast is partly checked automatically. Animation follows the system reduced-motion setting.
+- Screen readers (AX-8): the supported pairs are Safari with VoiceOver on macOS and iOS, Chrome with NVDA on Windows, Chrome with TalkBack on Android, and Firefox with Orca on Linux. No full pass has been recorded yet; the first precedes the next major release.
+- Known gaps: design tokens are not yet a single token file (E-14).
+
 ## License
 
 Copyright © 2025 David Hoyt. MIT License — Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
@@ -58,6 +66,6 @@ npm run e2e     # Playwright end-to-end tests
 
 ## Coding & architecture standards
 
-All code in this repository follows **[`tyohDeveloper/engineering-standards` release 1.0.1.0](https://github.com/tyohDeveloper/engineering-standards/releases/tag/standards-1.0.1.0)**, adopted through [`docs/CODING-STANDARDS.md`](docs/CODING-STANDARDS.md) (role mapping, enforcement matrix, exceptions) and [`STANDARDS-ADOPTION.json`](STANDARDS-ADOPTION.json). Agents read [`AGENTS.md`](AGENTS.md).
+All code in this repository follows **[`tyohDeveloper/engineering-standards` release 1.2.1.0](https://github.com/tyohDeveloper/engineering-standards/tree/standards-1.2.1.0)**, adopted through [`docs/CODING-STANDARDS.md`](docs/CODING-STANDARDS.md) (role mapping, enforcement matrix, exceptions) and [`STANDARDS-ADOPTION.json`](STANDARDS-ADOPTION.json). Agents read [`AGENTS.md`](AGENTS.md).
 
 The predecessor v2.2 portable edition is retained unchanged at `docs/standards/portable-v2.2.md`; the wiki pages it cited are superseded pointers.

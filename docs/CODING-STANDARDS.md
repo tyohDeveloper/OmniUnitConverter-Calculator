@@ -1,12 +1,12 @@
 # Adopted Coding Standards
 
-> **Source of truth.** `tyohDeveloper/engineering-standards`, release `1.0.1.0` (tag `standards-1.0.1.0`, commit `bb876dd97747e1940aa41ea480eac85044b737aa`). If this copy and the tagged release disagree, the release wins. Do not amend this file to propose a standards change; open a proposal in the hub.
+> **Source of truth.** `tyohDeveloper/engineering-standards`, release `1.2.1.0` (tag `standards-1.2.1.0`, commit `2152a128c06e7652583e2178fbd4fe0b48e97713`). If this copy and the tagged release disagree, the release wins. Do not amend this file to propose a standards change; open a proposal in the hub.
 
 Adoption record: [`STANDARDS-ADOPTION.json`](../STANDARDS-ADOPTION.json). Exceptions: [`EXCEPTIONS.md`](EXCEPTIONS.md). Predecessor policy (v2.2 portable edition, superseded): [`standards/portable-v2.2.md`](standards/portable-v2.2.md), retained unchanged for history.
 
 ## Retrieval step
 
-The complete applicable policy is the following documents at tag `standards-1.0.0.0`. Agents and reviewers load them from the hub; this repository does not carry a copy.
+The complete applicable policy is the following documents at tag `standards-1.2.1.0`. Agents and reviewers load them from the hub; this repository does not carry a copy.
 
 | Document | Governs here |
 |---|---|
@@ -15,6 +15,9 @@ The complete applicable policy is the following documents at tag `standards-1.0.
 | `standards/profiles.md` | Delivery profile rules (§3.1 single-file, §3.7 localization) |
 | `standards/artifact-contract.md` | Single-file artifact shape and verification |
 | `standards/architecture.md` | Role model (VIEW, CONTROLLER, STATE, PURE, DATA, PLATFORM, MODEL, REMOTE) |
+| `standards/portability.md` | PT-1 to PT-16; declarations below |
+| `standards/views-and-accessibility.md` | VW-1 to VW-6, AX-1 to AX-10 (WCAG 2.2 AA) |
+| `standards/components/compute.md`, `llm-services.md`, `memory-unsafe-code.md` | Not applicable: no compute components (CK-1), no `LanguageModel` port, no memory-unsafe code |
 | `reviews/architecture-review.md`, `reviews/standards-compliance-review.md` | Review procedures |
 
 ## Application mapping
@@ -55,6 +58,10 @@ Commands are the repository's actual scripts. "Automated" runs in CI through `np
 | C-21 size budget | `scripts/verify-build.mjs` gzip ≤ baseline × 1.05 | `npm run verify:build` | automated |
 | C-24 dependency policy | review | | manual-review |
 | C-26 license inventory | `THIRD_PARTY_LICENSES.md` via license-checker; fails on GPL/AGPL/LGPL-3.0 | `npm run licenses:check` | automated |
+| C-25 mandated bindings | `.architecture-bindings.json`, `scripts/check-bindings.mjs` | `npm run check:bindings` | automated |
+| AX-2, AX-4, AX-7 accessibility | axe-core e2e with committed baseline | `npm run test:e2e -- tests/e2e/accessibility.e2e.ts` | automated |
+| AX-8 screen-reader passes | README pairs; release checklist | | manual-review |
+| VW-4 tokens | review | | manual-review (E-14) |
 | C-27 exceptions | `docs/EXCEPTIONS.md` | | manual-review |
 | C-31 no secrets | `secretlint` recommended preset | `npm run lint:secrets` | automated |
 | C-32 to C-35 fallback chain, all-files change, delta-only variants, shape-identical keys | json-integrity suite | `npm run test:run` | automated |
@@ -76,9 +83,9 @@ Application-level conventions that are not hub rules and stay here:
 - `data-testid` grammar `{role}-{area}-{name}` and the manifest's required/dynamic sets (`scripts/testid-manifest.json`).
 - Dead-key allowlist entries and the Thai source-citation blocker, recorded in `.agents/memory/`.
 
-## Portability and value semantics (draft 1.2.0.0 pilot)
+## Portability and value semantics
 
-Pilot declaration under draft rules PT-1 and PT-5 (hub commit `1353c78`; see [`standards-pilot.md`](standards-pilot.md)). It does not change the adopted 1.0.1.0 policy above.
+Declarations under PT-1 and PT-5 (release 1.2.0.0), first written during the [pilot](standards-pilot.md). PT-4 (plain values, errors as values, no run-time code generation in PURE), PT-6 (no stored data or exports; JSON DATA files carry `schemaVersion` where C-15 requires it) and PT-9 (stable `data-testid` identifiers, C-18) are checked by review.
 
 ### Portable components (PT-1)
 
@@ -98,6 +105,12 @@ There is no stored data and no export, so these cover values crossing PURE bound
 | Ordering | Zero-indexing (C-16a). Duplicate-symbol order follows C-48 (`tests/duplicateSymbolOrdering.test.ts`). Internal key sorts use `localeCompare` without a locale argument at five call sites in four files, so they follow the browser's default locale; tracked in [issue #25](https://github.com/tyohDeveloper/OmniUnitConverter-Calculator/issues/25). |
 | Time | `Temporal` through `temporal-polyfill`; IANA time zones, with an abbreviation table first (`parseTimeWithZone`). Date conversions use `PlainDate`; conversion to a JavaScript `Date` goes through UTC. Times exist only as input and output of a session. |
 | Identifiers | No UUIDs or generated identifiers. |
+
+## Components and views
+
+- Compute components (CK-1): none.
+- Design tokens (VW-4): CSS custom properties in `client/src/index.css` (one web edition). That file also holds Tailwind imports and base styles, and views still contain literal colors, so VW-4 is not yet met; exception E-14.
+- Accessibility (AX-1 to AX-10): target WCAG 2.2 AA. AX-7 runs in the e2e job against the baseline named in `EXCEPTIONS.md`. AX-8 browser and screen-reader pairs and the current status are in the README.
 
 ## Exceptions
 
