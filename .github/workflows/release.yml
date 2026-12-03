@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   assets:
-    runs-on: ubuntu-24.04 # pinned per engineering-standards C-19 (E-10)
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
