@@ -183,6 +183,11 @@
       "enforcement": "automated"
     },
     {
+      "requirement": "AX-2, AX-3 help and sources panels are modal dialogs: keyboard open, focus kept inside, Escape closes, focus returns",
+      "command": "npm run test:e2e -- tests/e2e/panel-dialogs.e2e.ts",
+      "enforcement": "automated"
+    },
+    {
       "requirement": "AX-4 text size, contrast and reduced motion (contrast is checked by the AX-7 scan; no large-text or reduced-motion test)",
       "command": null,
       "enforcement": "manual-review"
