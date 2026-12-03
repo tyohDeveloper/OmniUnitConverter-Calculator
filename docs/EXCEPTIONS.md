@@ -7,6 +7,12 @@ Policy: `tyohDeveloper/engineering-standards` release 1.0.0.0. Rule C-27: every 
 | E-8 | C-11 function length | Reducer switch bodies, controller hook bodies and listed multi-step algorithm files are excluded from `max-lines-per-function` | Rationale recorded inline in `eslint.config.js` (predecessor §3.1 carve-outs); unchanged by adoption | David Hoyt | 2027-04-30 |
 | E-10 | C-19 CI parity (same build everywhere) | e2e job pinned to `ubuntu-24.04` instead of `ubuntu-latest` | Playwright 1.59.x cannot install chromium on Ubuntu 26.04; review when Playwright supports the latest runner image | David Hoyt | 2027-01-31 |
 | E-9 | C-12 VIEW file limit | One legacy top-level view exceeds 250 lines (per-file override in `eslint.config.js`) | Pre-dates the standards; extraction pass pending | David Hoyt | 2027-04-30 |
+| E-12 | AX-1 (WCAG 2.2 SC 2.5.8 target size) | 29 category navigation buttons are under 24 by 24 CSS px without spacing | Listed in the AX-7 baseline; needs a navigation layout change | David Hoyt | 2027-04-30 |
+| E-13 | AX-2 (WCAG 2.2 SC 2.5.3 label in name) | 7 copy and result buttons have an `aria-label` that does not contain their visible text | Listed in the AX-7 baseline; needs per-button label changes | David Hoyt | 2027-04-30 |
+
+## Accessibility baseline (AX-7)
+
+Baseline file: [`tests/e2e/accessibility-baseline.json`](../tests/e2e/accessibility-baseline.json), checked by `tests/e2e/accessibility.e2e.ts` in the e2e job. Each entry carries an owner and an expiry; the test fails on any violation not listed, on a listed violation that no longer occurs, and on an expired entry. Entries belong to E-12 and E-13.
 
 Closed exceptions are moved to a "Closed" table below with the closing commit.
 
