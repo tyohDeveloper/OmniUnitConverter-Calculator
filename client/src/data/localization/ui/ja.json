@@ -142,5 +142,20 @@
   "sources-note": "すべての単位の換算係数と定義関係を、それぞれの参照リンクとともに掲載しています。リンクは新しいタブで開きます。",
   "Primary": "主要",
   "Variants": "バリアント",
-  "Language": "言語"
+  "Language": "言語",
+  "Help": "ヘルプ",
+  "Open help": "ヘルプを開く",
+  "Close help": "ヘルプを閉じる",
+  "Open sources": "出典を開く",
+  "Close sources": "出典を閉じる",
+  "Version": "バージョン",
+  "Main tabs": "メインタブ",
+  "Swap units": "単位を入れ替える",
+  "Copy result": "結果をコピー",
+  "Copy base factor": "基本係数をコピー",
+  "Copy SI base units": "SI基本単位をコピー",
+  "Copy conversion ratio": "換算比をコピー",
+  "Edit X register": "Xレジスタを編集",
+  "Notification": "通知",
+  "Notifications ({hotkey})": "通知 ({hotkey})"
 }

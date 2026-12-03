@@ -142,5 +142,20 @@
   "sources-note": "عوامل التحويل والعلاقات التعريفية لكل وحدة، مع رابط مرجعي لكل منها. تُفتح الروابط في علامة تبويب جديدة.",
   "Primary": "الأساسية",
   "Variants": "المتغيرات",
-  "Language": "اللغة"
+  "Language": "اللغة",
+  "Help": "مساعدة",
+  "Open help": "فتح المساعدة",
+  "Close help": "إغلاق المساعدة",
+  "Open sources": "فتح المصادر",
+  "Close sources": "إغلاق المصادر",
+  "Version": "الإصدار",
+  "Main tabs": "علامات التبويب الرئيسية",
+  "Swap units": "تبديل الوحدات",
+  "Copy result": "نسخ النتيجة",
+  "Copy base factor": "نسخ المعامل الأساسي",
+  "Copy SI base units": "نسخ وحدات SI الأساسية",
+  "Copy conversion ratio": "نسخ نسبة التحويل",
+  "Edit X register": "تحرير السجل X",
+  "Notification": "إشعار",
+  "Notifications ({hotkey})": "الإشعارات ({hotkey})"
 }

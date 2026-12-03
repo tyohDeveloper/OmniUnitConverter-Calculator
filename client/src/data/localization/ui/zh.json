@@ -142,5 +142,20 @@
   "sources-note": "每个单位的换算系数和定义关系，并附有各自的参考链接。链接在新标签页中打开。",
   "Primary": "主要",
   "Variants": "变体",
-  "Language": "语言"
+  "Language": "语言",
+  "Help": "帮助",
+  "Open help": "打开帮助",
+  "Close help": "关闭帮助",
+  "Open sources": "打开来源",
+  "Close sources": "关闭来源",
+  "Version": "版本",
+  "Main tabs": "主选项卡",
+  "Swap units": "交换单位",
+  "Copy result": "复制结果",
+  "Copy base factor": "复制基本系数",
+  "Copy SI base units": "复制 SI 基本单位",
+  "Copy conversion ratio": "复制换算比",
+  "Edit X register": "编辑 X 寄存器",
+  "Notification": "通知",
+  "Notifications ({hotkey})": "通知 ({hotkey})"
 }
