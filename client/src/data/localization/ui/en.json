@@ -161,5 +161,11 @@
   "Copied": "Copied",
   "Pasted": "Pasted",
   "Units swapped": "Units swapped",
-  "Categories": "Categories"
+  "Categories": "Categories",
+  "empty": "empty",
+  "Field 1": "Field 1",
+  "Field 2": "Field 2",
+  "Field 3": "Field 3",
+  "calc-field-empty-hint": "Copy a converter result to fill this field",
+  "calc-result-empty-hint": "Fill fields 1 and 2 and choose an operator"
 }

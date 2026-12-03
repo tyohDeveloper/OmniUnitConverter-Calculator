@@ -52,6 +52,7 @@ export function RpnStackRowY({ controller, flashRpnField3, onOpButtonMouseDown }
         formatNumberWithSeparators={formatNumberWithSeparators}
         precision={calculatorPrecision}
         testId="rpn-field-y"
+        label="Y"
         preserveSourceUnit={preserveSourceUnit}
       />
       <Tooltip>

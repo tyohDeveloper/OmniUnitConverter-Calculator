@@ -1,4 +1,6 @@
+import { useEffect, useId, useRef } from 'react';
 import { motion } from 'framer-motion';
+import { announce } from '@/components/unit-converter/hooks/announcer';
 import { Button } from '@/components/ui/button';
 import { Copy } from 'lucide-react';
 import { FIELD_HEIGHT, CommonFieldWidth } from '@/components/unit-converter/constants';
@@ -38,14 +40,27 @@ export function SimpleResultField({ controller, isFlashing }: SimpleResultFieldP
   const display = useSource
     ? { formattedValue: formatNumberWithSeparators(cv!.originalValue!, calculatorPrecision), unitSymbol: cv!.originalUnit! }
     : getCalcResultDisplay();
+  const resultText = display?.formattedValue
+    ? [display.formattedValue, display.unitSymbol].filter(Boolean).join(' ')
+    : t('empty');
+  const resultDescriptionId = useId();
+  // AX-8 finding F-12 (#57): read each new result, not the one on load.
+  const resultSeen = useRef(cv ? resultText : null);
+  useEffect(() => {
+    const next = cv ? resultText : null;
+    if (resultSeen.current === next) return;
+    resultSeen.current = next;
+    if (next) announce({ key: 'Result', text: next });
+  }, [cv, resultText]);
 
   return (
     <>
       <div className="flex gap-2 items-center" style={{ width: '100%' }}>
         <motion.button
           type="button"
-          aria-label={t('Copy result')}
-          disabled={!cv}
+          aria-label={`${t('Result')}: ${resultText}`}
+          aria-describedby={resultDescriptionId}
+          aria-disabled={cv ? undefined : true}
           className={`px-3 bg-muted/20 border border-accent/50 rounded-md flex items-center justify-between select-none shrink-0 text-left ${cv ? 'cursor-pointer hover:bg-accent/15 active:bg-accent/25 hover:border-accent/70 hover:shadow-sm transition-all duration-150' : ''}`}
           style={{ height: FIELD_HEIGHT, width: CommonFieldWidth, pointerEvents: 'auto' }}
           onClick={() => cv && copyCalcResult()}
@@ -62,6 +77,7 @@ export function SimpleResultField({ controller, isFlashing }: SimpleResultFieldP
           <span className="text-xs font-mono text-muted-foreground ms-2 shrink-0">
             {display?.unitSymbol || ''}
           </span>
+          <span id={resultDescriptionId} hidden>{cv ? t('Copy result') : t('calc-result-empty-hint')}</span>
         </motion.button>
         <SimpleResultSelectors controller={controller} />
       </div>

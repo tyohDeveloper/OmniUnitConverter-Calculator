@@ -161,5 +161,11 @@
   "Copied": "コピーしました",
   "Pasted": "貼り付けました",
   "Units swapped": "単位を入れ替えました",
-  "Categories": "カテゴリ"
+  "Categories": "カテゴリ",
+  "empty": "空",
+  "Field 1": "フィールド 1",
+  "Field 2": "フィールド 2",
+  "Field 3": "フィールド 3",
+  "calc-field-empty-hint": "変換結果をコピーしてこのフィールドに入力します",
+  "calc-result-empty-hint": "フィールド 1 と 2 に入力し、演算子を選択します"
 }

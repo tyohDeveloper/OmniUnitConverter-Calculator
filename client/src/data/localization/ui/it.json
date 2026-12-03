@@ -161,5 +161,11 @@
   "Copied": "Copiato",
   "Pasted": "Incollato",
   "Units swapped": "Unità scambiate",
-  "Categories": "Categorie"
+  "Categories": "Categorie",
+  "empty": "vuoto",
+  "Field 1": "Campo 1",
+  "Field 2": "Campo 2",
+  "Field 3": "Campo 3",
+  "calc-field-empty-hint": "Copia un risultato del convertitore per compilare questo campo",
+  "calc-result-empty-hint": "Compila i campi 1 e 2 e scegli un operatore"
 }

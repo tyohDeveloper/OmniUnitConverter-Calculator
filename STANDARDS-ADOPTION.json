@@ -218,6 +218,11 @@
       "enforcement": "automated"
     },
     {
+      "requirement": "AX-2 calculator registers and fields named with their values; empty fields focusable with a fill hint; stack changes and results announced (#57)",
+      "command": "npm run test:e2e -- tests/e2e/calculator-names.e2e.ts",
+      "enforcement": "automated"
+    },
+    {
       "requirement": "AX-8 screen-reader passes (pairs in README; checklist docs/accessibility/screen-reader-pass.md; one receipt per release tier in docs/accessibility/passes/)",
       "command": null,
       "enforcement": "manual-review"

@@ -161,5 +161,11 @@
   "Copied": "已复制",
   "Pasted": "已粘贴",
   "Units swapped": "已交换单位",
-  "Categories": "类别"
+  "Categories": "类别",
+  "empty": "空",
+  "Field 1": "字段 1",
+  "Field 2": "字段 2",
+  "Field 3": "字段 3",
+  "calc-field-empty-hint": "复制转换器结果以填充此字段",
+  "calc-result-empty-hint": "填写字段 1 和 2 并选择运算符"
 }

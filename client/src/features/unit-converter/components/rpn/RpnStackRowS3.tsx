@@ -60,6 +60,7 @@ export function RpnStackRowS3({ controller, flashRpnField1, onOpButtonMouseDown 
         formatNumberWithSeparators={formatNumberWithSeparators}
         precision={calculatorPrecision}
         testId="rpn-field-s3"
+        label="T"
         preserveSourceUnit={preserveSourceUnit}
       />
       {s3Buttons.map((btn, i) => {

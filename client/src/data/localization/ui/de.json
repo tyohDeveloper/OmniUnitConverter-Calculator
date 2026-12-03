@@ -161,5 +161,11 @@
   "Copied": "Kopiert",
   "Pasted": "Eingefügt",
   "Units swapped": "Einheiten getauscht",
-  "Categories": "Kategorien"
+  "Categories": "Kategorien",
+  "empty": "leer",
+  "Field 1": "Feld 1",
+  "Field 2": "Feld 2",
+  "Field 3": "Feld 3",
+  "calc-field-empty-hint": "Kopieren Sie ein Ergebnis des Umrechners, um dieses Feld zu füllen",
+  "calc-result-empty-hint": "Füllen Sie die Felder 1 und 2 und wählen Sie einen Operator"
 }

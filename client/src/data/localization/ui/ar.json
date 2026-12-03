@@ -161,5 +161,11 @@
   "Copied": "تم النسخ",
   "Pasted": "تم اللصق",
   "Units swapped": "تم تبديل الوحدات",
-  "Categories": "الفئات"
+  "Categories": "الفئات",
+  "empty": "فارغ",
+  "Field 1": "الحقل 1",
+  "Field 2": "الحقل 2",
+  "Field 3": "الحقل 3",
+  "calc-field-empty-hint": "انسخ نتيجة من المحوّل لملء هذا الحقل",
+  "calc-result-empty-hint": "املأ الحقلين 1 و2 واختر عملية"
 }

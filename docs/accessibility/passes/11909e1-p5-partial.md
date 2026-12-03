@@ -55,9 +55,9 @@ What passed:
 | F-7 | 4, 11 | Swap, the copy buttons and Smart Paste give no spoken result. | fixed: #54 (swap rechecked with Orca: "Units swapped") |
 | F-8 | 5, 6 | Toggle buttons do not expose a pressed state: Compare All and the Custom pane's exponent buttons. | fixed: #55 (`aria-pressed`, checked in e2e) |
 | F-9 | 5 | Choosing an option, or pressing Escape in any converter select, moves focus to the From field (`refocusInput`), so the user loses their place. | fixed: #56 (rechecked with Orca: Where Am I after a choice and after Escape says "Unit Å Angstrom") |
-| F-10 | 7 | The X register reads as "Edit X register button" without its value. Y, Z and T are not read, and pushes and operations (for example 3 ENTER 3 +ᵤ = 6) announce nothing. | open (blocker for the RPN flow): #57 |
+| F-10 | 7 | The X register reads as "Edit X register button" without its value. Y, Z and T are not read, and pushes and operations (for example 3 ENTER 3 +ᵤ = 6) announce nothing. | fixed: #57 (rechecked with Orca: "X: 3" on Enter, "Y: 3 button" after ENTER, "X: 6" after +ᵤ) |
 | F-11 | 10 | After switching to `ar` at runtime, Orca spoke the Arabic labels with the English voice (`lang: en`), although the app sets `<html lang>`. The cause is unconfirmed: Firefox or Orca may not pick up a runtime `lang` change, and the language is not kept across a reload, so a fresh load could not be checked. | deferred (voice, low priority): #58 |
-| F-12 | 8 | The simple calculator's operand fields are not exposed and cannot be reached with Tab while empty; values only arrive by copying from the converter. | open: #57 |
+| F-12 | 8 | The simple calculator's operand fields are not exposed and cannot be reached with Tab while empty; values only arrive by copying from the converter. | fixed: #57 (empty fields are focusable `aria-disabled` buttons named "Field 1: empty" with a fill hint; checked in e2e, and the same pattern was read by Orca as "Y: empty button grayed") |
 
 ## Result
 
