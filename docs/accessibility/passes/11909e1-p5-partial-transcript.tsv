@@ -1,0 +1,243 @@
+step	keys	orca_speech (SPEECH OUTPUT lines, joined with |)
+flow1 reload	F5	left control|0|entry|1|selected.|Focus mode
+flow1 browse mode	Insert+a	insert|Browse mode
+flow1 top	ctrl+Home	left control|leaving main content.|Skip to main content|link.|S
+flow1 headings	h h h h	h|banner|OmniUnit & Calculator|heading 1|h|leaving banner.|navigation|BASE QUANTITIES|heading 2|h|MECHANICS|heading 2|h|THERMODYNAMICS & CHEMISTRY|heading 2
+flow1 landmarks	m m m m	m|Main tabs|leaving navigation.|navigation|Main tabs|Converter|button.|(Current page)|Custom|button.|RPN Calculator|button.|Number formatting|Number formatting|combo box.|opens popup|Language|combo box.|opens popup|m|Wrapping to top.|Notifications (F8)|leaving navigation.|leaving main content.|blank.|m|banner|OmniUnit & Calculator|heading 1|Open help|button.|Open sources|button.|Version.|5.2.1.0.|m|leaving banner.|navigation|BASE QUANTITIES|heading 2
+flow2 tab from top	ctrl+Home Tab Tab Tab Tab	left control|leaving navigation.|Skip to main content|link.|S|tab|banner|Open help|button.|tab|Open sources|button.|tab|navigation.|tab|Length|button.
+flow2 next	Tab	tab|Mass|button.
+flow2 activate	Return	return
+flow2 reread current	Insert+Tab	insert
+flow2 back to previous	shift+Tab	left shift|Length|button.
+flow3 skip link	ctrl+Home Return	left control|leaving navigation.|Skip to main content|link.|return|navigation|BASE QUANTITIES|heading 2
+flow3 tab into main	Tab Tab Tab Tab Tab Tab	tab|Length|button.|tab|Mass|button.|tab|Time|button.|tab|Electric Current|button.|tab|Temperature|button.|tab|Amount of Substance|button.
+flow3 browse to entry	Escape e	escape|e|leaving navigation.|main content|0|entry|1.
+flow3 focus mode + type	Return ctrl+a type:2.5	return|left control|2|Wrapping to top.|leaving main content.|navigation|BASE QUANTITIES|heading 2|.|5|No more headings at level 5.
+flow3 entry	ctrl+Home e	left control|leaving navigation.|Skip to main content|visited link.|Skip to main content.|e|main content|0|entry|.
+flow3 focus mode	Insert+a	insert|Focus mode
+flow3 type	ctrl+a type:2.5	left control|2|.|5
+flow3 wait for live	Shift_L	left shift
+flow3 one key	BackSpace	backspace|5
+flow3 one key 2	7	7
+flow3 settle	Shift_L	left shift
+flow4 tab from input	Tab Tab Tab Tab Tab	tab|Prefix|combo box.|opens popup|tab|Unit|combo box.|opens popup|tab|Copy base factor|button.|Browse mode|tab|Copy SI base units|button.|tab|Swap units|button.
+flow4 next	Tab	tab|Precision|combo box.|opens popup|Focus mode
+flow4 back to unit	shift+Tab shift+Tab shift+Tab shift+Tab	left shift|Swap units|button.|Browse mode|left shift|Copy SI base units|button.|left shift|Copy base factor|button.|left shift|Unit|combo box.|opens popup|Focus mode
+flow4 where am I	KP_Enter	enter|Unit.
+flow4 open unit list	alt+Down	left alt|leaving main content.|List with 1 item|kgKilogram.
+flow4 arrow	Down	eV⋅c⁻²Electronvolt/c².|not selected.
+flow4 choose	Return	return|0|entry|2.7|selected.
+flow4 to swap	Tab Tab Tab Tab Tab	tab|Prefix|combo box.|opens popup|tab|Unit|combo box.|opens popup|tab|Copy base factor|button.|Browse mode|tab|Copy SI base units|button.|tab|Swap units|button.
+flow4 press swap	Return	return
+flow4 after swap	Shift_L	left shift
+flow4/5 to result	Tab Tab Tab	tab|Precision|combo box.|opens popup|Focus mode|tab|COMPARE ALL|button.|Browse mode|tab|Copy result|button.
+flow4 copy result	Return	return
+flow4 after copy	Shift_L	left shift
+flow5 to precision	shift+Tab shift+Tab	left shift|COMPARE ALL|button.|left shift|Precision|combo box.|opens popup|Focus mode
+flow5 open	alt+Down	left alt|leaving main content.|List with 1 item|4.
+flow5 up	Up Up	3.|not selected.|2.|not selected.
+flow5 choose	Return	return|main content|0|entry|2.7|selected.
+flow5 compare	Tab	tab|Prefix|combo box.|opens popup
+flow5 compare press	Return	return|leaving main content.|List with 1 item|-
+flow5 after	Tab	tab
+flow5 escape	Escape	escape|leaving navigation.|0|entry|2.7|selected.
+flow5 to compare	shift+Tab shift+Tab shift+Tab shift+Tab	left shift|Smart Paste|button.|Browse mode|left shift|Language|combo box.|opens popup|Focus mode|left shift|Number formatting|combo box.|opens popup|left shift|navigation|Main tabs|RPN Calculator|button.|Browse mode
+flow5 entry	Escape e	escape|e|leaving navigation.|0|entry|2.7.
+flow5 to compare	Insert+a Tab Tab Tab Tab Tab Tab Tab	insert|Focus mode|tab|Prefix|combo box.|opens popup|tab|Unit|combo box.|opens popup|tab|Copy base factor|button.|Browse mode|tab|Copy SI base units|button.|tab|Swap units|button.|tab|Precision|combo box.|opens popup|Focus mode|tab|COMPARE ALL|button.|Browse mode
+flow5 press compare	Return	return
+flow5 after compare	Tab Tab	tab|Copy result|button.|tab|Prefix|combo box.|opens popup|Focus mode
+flow6 entry	Escape ctrl+Home e	escape|left control|e
+flow6 to Custom	shift+Tab shift+Tab shift+Tab shift+Tab shift+Tab shift+Tab	left shift|Copy result|button.|Browse mode|left shift|COMPARE ALL|button.|left shift|Precision|combo box.|opens popup|Focus mode|left shift|Swap units|button.|Browse mode|left shift|Copy SI base units|button.|left shift|Copy base factor|button.
+flow6 open	Return	return
+flow6 tab in	Tab Tab Tab	tab|Copy SI base units|button.|tab|Swap units|button.|tab|Precision|combo box.|opens popup|Focus mode
+flow6 landmark	Escape ctrl+Home m	escape|left control|m
+flow6 down	Down	leaving main content.|List with 1 item|2.
+flow6 down2	Down	3.|not selected.
+reset	Escape Escape F5	escape|0|entry|2.7|selected.|escape|left control|main content|0|entry|1.
+flow6 browse	Insert+a	insert|Browse mode
+flow6 landmark	ctrl+Home m	left control|leaving navigation.|Skip to main content|visited link.|Skip to main content.|m|Notifications (F8)|blank.
+flow6 down	Down	banner|OmniUnit & Calculator|heading 1|Open help|button.|Open sources|button.|Version.|5.2.1.0.
+flow6 down2	Down	leaving banner.|navigation|BASE QUANTITIES|heading 2
+flow6 m	m	m|Main tabs|leaving navigation.|navigation|Main tabs|Converter|button.|(Current page)|Custom|button.|RPN Calculator|button.|Number formatting|Number formatting|combo box.|opens popup|Language|combo box.|opens popup
+flow6 m2	m	m|Wrapping to top.|Notifications (F8)|leaving navigation.|leaving main content.|blank.
+flow6 down	Down	banner|OmniUnit & Calculator|heading 1|Open help|button.|Open sources|button.|Version.|5.2.1.0.
+flow6 m to tabs	m m m	m|leaving banner.|navigation|BASE QUANTITIES|heading 2|m|Main tabs|leaving navigation.|navigation|Main tabs|Converter|button.|(Current page)|Custom|button.|RPN Calculator|button.|Number formatting|Number formatting|combo box.|opens popup|Language|combo box.|opens popup|m|Wrapping to top.|Notifications (F8)|leaving navigation.|leaving main content.|blank.
+flow6 tab	Tab	tab|banner|Open help|button.
+flow6 tab2	Tab	tab|Open sources|button.
+flow6 m	m	m|leaving banner.|navigation|BASE QUANTITIES|heading 2
+flow6 m	m	m|Main tabs|leaving navigation.|navigation|Main tabs|Converter|button.|(Current page)|Custom|button.|RPN Calculator|button.|Number formatting|Number formatting|combo box.|opens popup|Language|combo box.|opens popup
+flow6 tab	Tab	tab|Custom|button.
+flow6 tab2	Tab	tab|RPN Calculator|button.
+flow6 back to Custom	shift+Tab	left shift|Custom|button.
+flow6 activate	Return	return
+flow6 tab in	Tab Tab Tab Tab	tab|RPN Calculator|button.|tab|leaving navigation.|Number formatting|combo box.|opens popup|Focus mode|tab|Language|combo box.|opens popup|tab|Smart Paste|button.|Browse mode
+flow6 into pane	Tab	tab|0|entry|1|selected.|Focus mode
+flow6 type	Insert+a type:3	insert|Browse mode|3|No more headings at level 3.
+flow6 tab on	Tab Tab Tab Tab Tab	tab|Copy result|button.|tab|Copy|button.|tab|Clear Dimensions|button.|tab|m⁵|button.|tab|m⁴|button.
+flow6 to m1	Tab Tab Tab	tab|m³|button.|tab|m²|button.|tab|m¹|button.
+flow6 press m1	Return	return
+flow6 read result	Shift_L	left shift
+flow7 m	m	m|Main tabs|navigation|Main tabs|Converter|button.|Custom|button.|(Current page)|RPN Calculator|button.|Number formatting|Number formatting|combo box.|opens popup|Language|combo box.|opens popup
+flow7 to RPN	Tab Tab Tab	tab|Custom|button.|(Current page)|tab|RPN Calculator|button.|tab|leaving navigation.|Number formatting|combo box.|opens popup|Focus mode
+flow7 activate	Return	return|leaving main content.|List with 1 item|English.
+flow7 tab in	Tab Tab Tab Tab Tab Tab	tab|tab|tab|tab|tab|tab
+flow7 close list	Escape	escape|Number formatting|combo box.|opens popup
+flow7 back	shift+Tab	left shift|navigation|Main tabs|RPN Calculator|button.|Browse mode
+flow7 back2	shift+Tab	left shift|Custom|button.|(Current page)
+flow7 RPN	Tab Return	tab|RPN Calculator|button.|return|leaving navigation.|Enter value or 'value unit'|entry.|Focus mode
+flow7 after	Tab	tab|Clear x|button.|Browse mode
+flow7 more	Tab Tab Tab Tab	tab|Clear unit|button.|tab|SHIFT|toggle button not pressed.|Toggle shift for alternate key functions (SHIFT)|tab|Smart Paste|button.|tab|Copy|button.
+flow7 to entry	shift+Tab shift+Tab shift+Tab shift+Tab shift+Tab	left shift|Smart Paste|button.|left shift|SHIFT|toggle button not pressed.|Toggle shift for alternate key functions (SHIFT)|left shift|Clear unit|button.|left shift|Clear x|button.|left shift|Edit X register|button.
+flow7 type 5 enter	type:5 Return	5|No more headings at level 5.|return|Enter value or 'value unit'|entry.|Focus mode
+flow7 type 3 plus	type:3 plus	3|left shift|+
+flow7 settle	Shift_L	left shift
+flow7 clear+5 enter	ctrl+a BackSpace type:5 Return	left control|backspace|5|return
+flow7 3 enter	type:3 Return	3|return
+flow7 settle	Shift_L	left shift
+flow7 browse read stack	Insert+a Up Up Up	insert|Browse mode|ENTER|button.|Push x onto stack (Enter)|UNDO|button.|×ᵤ|button grayed.|÷ᵤ|button grayed.|+ᵤ|button grayed.|−ᵤ|button grayed.|LASTx|button.|sin|button.|cos|button.|tan|button.|sinh|button.|cosh|button.|tanh|button.|⌊x⌋|button.|ℯ|button.|x²ᵤ|button.|1/x|button.|+/−|button.|eˣ|button.|10ˣ|button.|2ˣ|button.|rnd|button.|π|button.
+flow7 to entry	Escape e	escape|e|No more entries.
+flow7 prev button	shift+b	left shift|B|Keep source units|pressed.
+flow7 prev button	shift+b	left shift|B|Clear calculator.
+flow7 prev button	shift+b	left shift|B|RPN Calculator.
+flow7 prev button	shift+b	left shift|B|Custom.
+flow7 prev button	shift+b	left shift|B|Converter.
+flow7 prev button	shift+b	left shift|B|Open sources.
+flow7 prev button	shift+b	left shift|B|Open help.
+flow7 prev button	shift+b	left shift|B|Wrapping to bottom.|Copy.
+flow7 prev button	shift+b	left shift|B|Smart Paste.
+flow7 prev button	shift+b	left shift|B|SHIFT|not pressed.|Toggle shift for alternate key functions (SHIFT)
+flow7 prev button	shift+b	left shift|B|Clear unit.
+flow7 prev button	shift+b	left shift|B|Clear x.
+flow7 prev button	shift+b	left shift|B|Edit X register.
+flow7 prev button	shift+b	left shift|B|LASTx.
+flow7 prev button	shift+b	left shift|B|−ᵤ|grayed.
+flow7 prev button	shift+b	left shift|B|+ᵤ|grayed.
+flow7 prev button	shift+b	left shift|B|÷ᵤ|grayed.
+flow7 prev button	shift+b	left shift|B|×ᵤ|grayed.
+flow7 prev button	shift+b	left shift|B|UNDO.
+flow7 prev button	shift+b	left shift|B|ENTER.|Push x onto stack (Enter)
+flow7 press ENTER	Return	return
+flow7 settle	Shift_L	left shift
+flow7 next button	b	b|UNDO|button.|Undo last stack operation.|Undo last stack operation
+flow7 next button	b	b|×ᵤ|button.
+flow7 next button	b	b|÷ᵤ|button.
+flow7 next button	b	b|+ᵤ|button.
+flow7 press plus	Return	return
+flow7 settle	Shift_L	left shift
+flow7 find X entry	e	e|No more entries.
+flow7 read X line	KP_8	num lock on|8
+numlock off	Num_Lock	num lock off
+flow7 prev	shift+b	left shift|B|÷ᵤ|grayed.
+flow7 prev	shift+b	left shift|B|×ᵤ|grayed.
+flow7 prev	shift+b	left shift|B|UNDO.|Undo last stack operation
+flow7 prev	shift+b	left shift|B|ENTER.|Push x onto stack (Enter)
+flow7 prev	shift+b	left shift|B|ℯ.
+flow7 prev	shift+b	left shift|B|⌊x⌋
+flow7 prev	shift+b	left shift|B|tanh.
+flow7 prev	shift+b	left shift|B|cosh.
+flow7 read line	KP_8	num lock on|8
+flow7 prev line	Up	x²ᵤ|button.|1/x|button.|+/−|button.|eˣ|button.|10ˣ|button.|2ˣ|button.|rnd|button.|π|button.
+flow7 down line	Down Down	sin|button.|cos|button.|tan|button.|sinh|button.|cosh|button.|tanh|button.|⌊x⌋|button.|ℯ|button.|ENTER|button.|Push x onto stack (Enter)|UNDO|button.|×ᵤ|button grayed.|÷ᵤ|button grayed.|+ᵤ|button grayed.|−ᵤ|button grayed.|LASTx|button.|Push x onto stack (Enter)
+flow7 X line	Down	Edit X register|button.|Prefix|combo box.|opens popup|Unit|combo box.|opens popup
+flow7 next line	Down	Clear x|button.|Clear unit|button.|SHIFT|toggle button not pressed.|Smart Paste|button.|Copy|button.
+flow9 top	ctrl+Home	left control|leaving main content.|Skip to main content|visited link.|Skip to main content.
+flow9 to help	b	b|banner|Open help|button.
+flow9 open	Return	return|HELPOmniUnit is a universal conversion tool with a unit-aware calculator. It supports lots of units — everything you want, and a bunch of stuff you've never heard of. It is SI-focused; all values are stored internally as SI base unit expressions. You can do a simple conversion or paste in a full expression: copy "127.2342 J⋅s⁻¹" from a paper and paste it into the calculator — it will work. Type "7yd" and it parses that too. Units are organized into SI areas to reduce confusion. Power has power-related units: Watts, BTU, etc. No scrolling through thousands of units to find the one you want. Archaic and local units are also supported, but separately. You want tatami to m²? It's got you covered. It's localized for about a dozen languages and supports the most common number formats worldwide. You don't need to understand English to use it. It defaults to English number formats and the en locale. So you need to get at least that far into the app; otherwise, it's not readable. The app has four main panes, only two of which are visible at the same time. The default top is the unit conversion. The bottom pane is an RPN unit-aware calculator. You can paste or type in just about anything, and it will work. The conversions for the output of the calculators are limited to SI base and derived units. To convert further, bring the result back to the conversion pane. There are two additional panes. You can swap out the conversion pane for a build-your-own unit. You can paste in just about anything (like the calculator), and it will reduce that to a base SI expression. You can take it from there. There's also a very simple calculator that will handle most unit arithmetic if you don't like RPN calculators. The app is a single, standalone .html file. It references no other files and has no links. You can bring it anywhere you have a browser, and it will work. No network or packaging needed. I've also provided a GitHub repository with the project. It's a bog-standard TypeScript/React project. I built it on Replit, but that's not required. You're free to use the .html file or the source code any way you want. This is the only hyperlink or external reference in the .html distribution. You can click on it or not. It's not part of the app. GitHub: https://github.com/tyohDeveloper/OmniUnitConverter-Calculator Note: I used an AI assistant to build most of this. It has been tested and includes unit tests. To the best of my knowledge the conversions are correct, but your mileage may vary. Copyright © 2025 David Hoyt. MIT License — Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.  |Close help|button.
+flow9 tab	Tab	tab|https://github.com/tyohDeveloper/OmniUnitConverter-Calculator|link.
+flow9 escape	Escape	escape|banner|Open help|button.
+flow9 to sources	Tab Return	tab|Open sources|button.|return|SOURCESConversion factors and defining relations for every unit, with a reference link for each. Links open in a new tab.   |Close sources|button.
+flow9 sources esc	Escape	escape|banner|Open sources|button.
+flow10 top	ctrl+Home	left control|leaving banner.|Skip to main content|visited link.|Skip to main content.
+flow10 combo	c	c|main content|Number formatting|combo box.|opens popup
+flow10 combo	c	c|Language|combo box.|opens popup
+flow10 open	Return	return|leaving main content.|List with 1 item|en.|Focus mode
+flow10 move	Down	leaving main content.|List with 1 item|en-us.|not selected.
+flow10 choose ar	Up Return	en.|return|Language|combo box.|opens popup
+flow10 settle	Shift_L	left shift
+flow10 open	alt+Down	left alt|leaving main content.|List with 1 item|en.
+flow10 down	Down	en-us.|not selected.
+flow10 down	Down	ar.|not selected.
+flow10 down	Down	de.|not selected.
+flow10 down	Down	es.|not selected.
+flow10 choose	Return	return|Idioma|combo box.|opens popup
+flow10 settle	Shift_L	left shift
+flow10 open	alt+Down	left alt|leaving main content.|List with 1 item|es.
+flow10 up	Up	de.|not selected.
+flow10 up2	Up	ar.|not selected.
+flow10 choose	Return	return|اللغة|combo box.|opens popup
+flow10 read	shift+Tab Tab	left shift|تنسيق الأرقام|combo box.|opens popup|tab|اللغة|combo box.|opens popup
+flow10 buttons	b	b
+flow10 buttons	b	b
+flow10 buttons	b	b
+flow10 buttons	b	b
+flow10 ar buttons	Escape ctrl+Home b b b	escape|left control|b|b|b
+flow10 reload	F5	left control|0|entry|1.|Focus mode
+flow10 browse	Insert+a	insert|Browse mode
+flow10 top	ctrl+Home	left control|leaving navigation.|Skip to main content|visited link.|Skip to main content.
+flow10 combo	c c	c|main content|Number formatting|combo box.|opens popup|c|Language|combo box.|opens popup
+flow8 end	ctrl+End	left control|leaving main content.|main content|Clear x|button.|Clear unit|button.|SHIFT|toggle button not pressed.|Smart Paste|button.|Copy|button.
+flow8 prev	shift+b	left shift|B|Smart Paste.
+flow8 prev	shift+b	left shift|B|SHIFT|not pressed.
+flow8 prev	shift+b	left shift|B|Clear unit.
+flow8 prev	shift+b	left shift|B|Clear x.
+flow8 prev	shift+b	left shift|B|Edit X register.
+flow8 prev	shift+b	left shift|B|LASTx.
+flow8 prev	shift+b	left shift|B|−ᵤ|grayed.
+flow8 prev	shift+b	left shift|B|+ᵤ|grayed.
+flow8 prev	shift+b	left shift|B|÷ᵤ|grayed.
+flow8 prev	shift+b	left shift|B|×ᵤ|grayed.
+flow8 prev	shift+b	left shift|B|UNDO|grayed.
+flow8 prev	shift+b	left shift|B|ENTER.
+flow8 prev	shift+b	left shift|B|ℯ.
+flow8 prev	shift+b	left shift|B|⌊x⌋|grayed.
+flow8 prev	shift+b	left shift|B|tanh|grayed.
+flow8 prev	shift+b	left shift|B|cosh|grayed.
+flow8 prev	shift+b	left shift|B|sinh|grayed.
+flow8 prev	shift+b	left shift|B|tan|button grayed.
+flow8 prev	shift+b	left shift|B|cos|grayed.
+flow8 prev	shift+b	left shift|B|sin|grayed.
+flow8 prev	shift+b	left shift|B|π.
+flow8 prev	shift+b	left shift|B|rnd|grayed.
+flow8 prev	shift+b	left shift|B|2ˣ|grayed.
+flow8 prev	shift+b	left shift|B|10ˣ|grayed.
+flow8 prev	shift+b	left shift|B|eˣ|grayed.
+flow8 prev	shift+b	left shift|B|+/−|grayed.
+flow8 prev	shift+b	left shift|B|1/x|button grayed.
+flow8 prev	shift+b	left shift|B|x²ᵤ|grayed.
+flow8 prev	shift+b	left shift|B|Keep source units|pressed.
+flow8 prev	shift+b	left shift|B|Clear calculator.
+flow8 prev	shift+b	left shift|B|CALCULATOR - RPN.
+flow8 press switch	Return	return|CALCULATOR|button.
+flow8 tab	Tab	tab|Precision|combo box.|opens popup|Focus mode
+flow8 tab2	Tab Tab	tab|Clear calculator|button.|Browse mode|tab|Keep source units|switch pressed.
+flow8 fields	Tab	tab|OmniUnit & Calculator - Universal Unit Converter|page tab.
+flow8 fields2	Tab	tab|Open a new tab (Ctrl+T)|button.|opens popup
+flow8 fields3	Tab Tab	tab|Sidebars|button.|Show sidebar (Alt+Ctrl+Z)|tab|View site information|button.
+flow8 back to page	shift+Tab shift+Tab shift+Tab shift+Tab	left shift|Google, pick a search engine|collapsed button.|opens menu|left shift|Sidebars|button.|Show sidebar (Alt+Ctrl+Z)|left shift|Open a new tab (Ctrl+T)|button.|opens popup|left shift|OmniUnit & Calculator - Universal Unit Converter|page tab.
+flow8 browse	Insert+a	insert|Not in a document.
+flow8 next line	Down	
+flow8 next line2	Down	
+flow8 next line3	Down	
+back to doc	F6	left control|main content|CALCULATOR|button.|Browse mode
+flow8 end	ctrl+End	left control|Copy.|blank.
+flow8 up	Up	Copy result|button grayed.|Prefix|combo box.|opens popup|Unit|combo box.|opens popup
+flow8 up2	Up	×|button grayed.|/|button grayed.|+|button grayed.|−|button grayed.|Clear|button grayed.
+flow8 up3	Up	×|button grayed.|/|button grayed.|+|button grayed.|−|button grayed.|Clear|button grayed.
+flow8 up4	Up	Clear|button grayed.
+flow8 up5	Up	CALCULATOR|button.|Precision|Precision|combo box.|opens popup|Clear calculator|button.|Keep source units|switch pressed.
+flow11 top	ctrl+Home	left control|leaving main content.|Skip to main content|visited link.|Skip to main content.
+flow11 b	b	b|banner|Open help|button.
+flow11 b	b	b|Open sources|button.
+flow11 b	b	b|leaving banner.|navigation|Length|button.
+flow11 b	b	b|Mass|button.
+flow11 b	b	b|Time|button.
+flow11 b	b	b|Electric Current|button.
+flow11 top	ctrl+Home	left control|leaving navigation.|Skip to main content|visited link.|Skip to main content.
+flow11 c	c	c|main content|Number formatting|combo box.|opens popup
+flow11 c	c	c|Language|combo box.|opens popup
+flow11 to smart paste	Tab	tab|Smart Paste|button.
+flow11 press	Return	return|menu.
+flow11 settle	Shift_L	left shift
+flow11 menu item	Down	Paste.|P.
+flow11 choose	Return	return|main content|Smart Paste|button.|Browse mode
+flow11 settle	Shift_L	left shift

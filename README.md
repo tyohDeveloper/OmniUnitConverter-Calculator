@@ -25,7 +25,7 @@ Use it offline: download `index.html` from the latest [release](https://github.c
 Target: WCAG 2.2 Level AA (engineering-standards AX-1).
 
 - Automated: axe-core runs in CI on every tab and on the help panel, the sources panel and the simple calculator pane (`tests/e2e/accessibility.e2e.ts`). Known violations are listed in a baseline with an owner and review date: small category buttons (WCAG 2.5.8, exception E-12) and buttons whose accessible name does not contain their visible text (WCAG 2.5.3, E-13). Colour contrast is partly checked automatically. Animation follows the system reduced-motion setting.
-- Screen readers (AX-8): the supported pairs are Safari with VoiceOver on macOS and iOS, Chrome with NVDA on Windows, Chrome with TalkBack on Android, and Firefox with Orca on Linux. Passes are recorded from the checklist in `docs/accessibility/screen-reader-pass.md`, one receipt per release tier in `docs/accessibility/passes/`. No full pass has been recorded yet; the first precedes the next major release.
+- Screen readers (AX-8): the supported pairs are Safari with VoiceOver on macOS and iOS, Chrome with NVDA on Windows, Chrome with TalkBack on Android, and Firefox with Orca on Linux. Passes are recorded from the checklist in `docs/accessibility/screen-reader-pass.md`, one receipt per release tier in `docs/accessibility/passes/`. No full pass has been recorded yet; the first precedes the next major release. A partial pass of Firefox with Orca on Linux (`passes/11909e1-p5-partial.md`) failed with 12 findings.
 - Known gaps: design tokens are not yet a single token file (E-14).
 
 ## License
