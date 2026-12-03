@@ -2,7 +2,7 @@ import { useState } from 'react';
 import UnitConverterApp from '@/features/unit-converter/app/UnitConverterApp';
 import { useUiText } from '@/components/unit-converter/hooks/useUiText';
 
-const APP_VERSION = '5.2.1.0';
+const APP_VERSION = '5.3.0.0';
 
 export default function Home() {
   const t = useUiText();
