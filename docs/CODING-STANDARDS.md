@@ -76,6 +76,29 @@ Application-level conventions that are not hub rules and stay here:
 - `data-testid` grammar `{role}-{area}-{name}` and the manifest's required/dynamic sets (`scripts/testid-manifest.json`).
 - Dead-key allowlist entries and the Thai source-citation blocker, recorded in `.agents/memory/`.
 
+## Portability and value semantics (draft 1.2.0.0 pilot)
+
+Pilot declaration under draft rules PT-1 and PT-5 (hub commit `1353c78`; see [`standards-pilot.md`](standards-pilot.md)). It does not change the adopted 1.0.1.0 policy above.
+
+### Portable components (PT-1)
+
+None. OmniUnit is a TypeScript application delivered as one HTML5 file that runs in any modern browser on any OS, with no network connection and no backend. Its only references outside the file are links the user may follow: standards of record, fallback references such as Wikipedia, the MIT license and the GitHub source. Conversion to another language is not planned (hub decision D3b, revised 2026-12-03). One binding: `typescript:application`.
+
+Consequences: no PT-3 fixtures and no PT-8 counterparts are owed, and the Zod schemas in `client/src/lib/units` are outside PT-2's mandatory scope, so they are not migration items. Naming a component here later brings PT-2, PT-3 and PT-8 to it in the same change.
+
+### Value semantics (PT-5)
+
+There is no stored data and no export, so these cover values crossing PURE boundaries and the bundled DATA files.
+
+| Area | Declaration |
+|---|---|
+| Numbers | JavaScript `number`, IEEE 754 binary64, everywhere; no integer, `BigInt` or decimal type. Integers are exact within ±2^53. `fixPrecision` returns non-finite values unchanged. |
+| Rounding | Displayed values and the RPN `rnd` operation round half to even at the requested decimal places, treating a scaled value within 1e-10 of a half as a half (`roundToNearestEven` in `lib/formatting.ts`, `applyRoundOp` in `lib/calculator/rpnOps/roundingOps.ts`). `trunc`, `floor` and `ceil` do as named. Intermediate cleanup keeps 17 significant digits (`fixPrecision`); re-expression keeps 15 (`reexpressRpnEntry`). |
+| Text | UTF-8 in the artifact and DATA JSON. No Unicode normalization is applied: symbols and input are compared as given. Locale-sensitive formatting goes through `lib/formatting.ts` with the locale passed in (C-43). |
+| Ordering | Zero-indexing (C-16a). Duplicate-symbol order follows C-48 (`tests/duplicateSymbolOrdering.test.ts`). Internal key sorts use `localeCompare` without a locale argument at five call sites in four files, so they follow the browser's default locale; tracked in [issue #25](https://github.com/tyohDeveloper/OmniUnitConverter-Calculator/issues/25). |
+| Time | `Temporal` through `temporal-polyfill`; IANA time zones, with an abbreviation table first (`parseTimeWithZone`). Date conversions use `PlainDate`; conversion to a JavaScript `Date` goes through UTC. Times exist only as input and output of a session. |
+| Identifiers | No UUIDs or generated identifiers. |
+
 ## Exceptions
 
 See [`EXCEPTIONS.md`](EXCEPTIONS.md). Each entry names the core rule, the gap, the owner and a review date.

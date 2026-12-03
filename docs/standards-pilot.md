@@ -24,8 +24,8 @@ Each item lands in its own pull request, linked here when opened. With an empty 
 
 | Rule | Change in this application | Pull request |
 |---|---|---|
-| PT-1 | Portability section in `docs/CODING-STANDARDS.md` declaring an empty PT-1 list: a TypeScript application delivered as one HTML5 file, not networked, with no backend, for any OS with a modern browser; no port is planned (D3b, revised 2026-12-03) | — |
-| PT-5 | Value-semantics declaration: numbers, text normalization, ordering, time | — |
+| PT-1 | Portability section in `docs/CODING-STANDARDS.md` declaring an empty PT-1 list: a TypeScript application delivered as one HTML5 file, not networked, with no backend, for any OS with a modern browser; no port is planned (D3b, revised 2026-12-03) | #27 |
+| PT-5 | Value-semantics declaration: numbers, text normalization, ordering, time | #27 |
 | C-25, C-27 | Application-local checks declared in `checks[]`, or recorded manual review, before each pilot change merges | — |
 | AX-7 | axe-core check in the Playwright e2e job, with a committed baseline named by `docs/EXCEPTIONS.md` | — |
 | AX-8 | Browser and screen-reader pairs for the supported OSes listed in the README | — |
