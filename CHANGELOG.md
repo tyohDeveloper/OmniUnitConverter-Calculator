@@ -3,6 +3,40 @@
 Versions are four-part, `MAJOR.MAJORFIX.MINORFIX.SPELLING`; each part marks a kind of change and
 the notes say what the change means. Earlier releases are described in their tag messages.
 
+## [5.3.0.0] — 2026-12-03
+
+Second-part release: accessibility and keyboard use. No change to conversions, units, calculator
+results or number formats.
+
+### Added
+
+- Screen-reader announcements through one polite live region: conversion results once input
+  settles, copy, paste and swap outcomes, the RPN X register after each stack change, and simple
+  calculator results (#54, #57).
+- Help and sources open as modal dialogs (#33).
+- A screen-reader pass checklist and a partial pass record for Firefox with Orca on Linux.
+
+### Changed
+
+- Controls say their name and value: unit, prefix and precision selects ("Unit m Metre"), the
+  From and Value fields, RPN registers ("X: 6 m") and simple calculator fields ("Field 1: 5 m").
+  Empty calculator fields stay reachable and say how to fill them (#55, #57).
+- The selected category and toggle buttons (Compare All, exponents) expose their state (#55).
+- The calculator mode switch works from the keyboard (#33).
+- Focus stays on a select after a choice or Escape, Tab no longer returns to the converter input,
+  the hidden pane is out of the Tab order, and the skip link goes past the category list
+  (#43, #56).
+- Accessible names are translated in every language, including Arabic (E-20).
+- Sorting no longer depends on the browser's default locale, and the default date and time come
+  from the injected clock (#25, #26).
+- Adopted engineering-standards 1.3.0.0; CI on Node 22 and ubuntu-latest; the adoption record is
+  checked by the standards validator (#9, #35, #37).
+
+### Known issues
+
+- Option lists announce "List with 1 item" in Firefox with Orca.
+- After switching to Arabic, Orca may read Arabic labels with the English voice (#58, deferred).
+
 ## [5.2.1.0] — 2026-10-30
 
 Third-part fix. The artifact rendered "404 Page Not Found" when opened from any URL path other
