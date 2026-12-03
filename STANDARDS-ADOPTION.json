@@ -203,7 +203,7 @@
       "enforcement": "manual-review"
     },
     {
-      "requirement": "AX-8 screen-reader passes (browser and screen-reader pairs in README)",
+      "requirement": "AX-8 screen-reader passes (pairs in README; checklist docs/accessibility/screen-reader-pass.md; one receipt per release tier in docs/accessibility/passes/)",
       "command": null,
       "enforcement": "manual-review"
     },

@@ -65,7 +65,7 @@ Commands are the repository's actual scripts. "Automated" runs in CI through `np
 | AX-4 large text and reduced motion | no e2e test yet | | manual-review |
 | AX-6 localized accessible names (E-20) | | | manual-review |
 | Adoption record (ADR-0006) | standards validator from the pinned release's tag | CI job `standards-record` | automated |
-| AX-8 screen-reader passes | README pairs; release checklist | | manual-review |
+| AX-8 screen-reader passes | README pairs; checklist `docs/accessibility/screen-reader-pass.md`; receipts in `docs/accessibility/passes/` | | manual-review |
 | VW-4 tokens | review | | manual-review (E-14) |
 | C-27 exceptions | `docs/EXCEPTIONS.md` | | manual-review |
 | C-31 no secrets | `secretlint` recommended preset | `npm run lint:secrets` | automated |
