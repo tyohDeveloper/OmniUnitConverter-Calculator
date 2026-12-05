@@ -167,5 +167,19 @@
   "Field 2": "フィールド 2",
   "Field 3": "フィールド 3",
   "calc-field-empty-hint": "変換結果をコピーしてこのフィールドに入力します",
-  "calc-result-empty-hint": "フィールド 1 と 2 に入力し、演算子を選択します"
+  "calc-result-empty-hint": "フィールド 1 と 2 に入力し、演算子を選択します",
+  "op-name-multiply-units": "単位付きで乗算",
+  "op-name-divide-units": "単位付きで除算",
+  "op-name-add-units": "単位付きで加算",
+  "op-name-subtract-units": "単位付きで減算",
+  "op-name-multiply-keep-x": "乗算（xの単位を保持）",
+  "op-name-divide-keep-x": "除算（xの単位を保持）",
+  "op-name-add-keep-x": "加算（xの単位を保持）",
+  "op-name-subtract-keep-x": "減算（xの単位を保持）",
+  "op-name-square-units": "単位付きで2乗",
+  "op-name-sqrt-units": "単位付きで平方根",
+  "op-name-multiply": "乗算",
+  "op-name-divide": "除算",
+  "op-name-add": "加算",
+  "op-name-subtract": "減算"
 }
