@@ -8,7 +8,27 @@ import { cn } from "@/lib/classNames"
 
 const Select = SelectPrimitive.Root
 
-const SelectGroup = SelectPrimitive.Group
+// #64: an id on every group and option lets the listbox own them directly.
+const SelectGroup = React.forwardRef<
+  React.ElementRef<typeof SelectPrimitive.Group>,
+  React.ComponentPropsWithoutRef<typeof SelectPrimitive.Group>
+>(({ id, ...props }, ref) => {
+  const autoId = React.useId()
+  return <SelectPrimitive.Group ref={ref} id={id ?? autoId} {...props} />
+})
+SelectGroup.displayName = SelectPrimitive.Group.displayName
+
+// #64 (AX-2): Firefox exposes the Radix viewport (role="presentation") as a
+// section inside the listbox, so Orca announces "List with 1 item". The
+// listbox owns the viewport's options and groups so they become its children.
+function ownViewportChildren(listbox: HTMLElement | null) {
+  const viewport = listbox?.querySelector("[data-radix-select-viewport]")
+  if (!listbox || !viewport) return
+  const ids = Array.from(viewport.children)
+    .filter((el) => /^(option|group)$/.test(el.getAttribute("role") ?? "") && el.id)
+    .map((el) => el.id)
+  listbox.setAttribute("aria-owns", ids.join(" "))
+}
 
 const SelectValue = SelectPrimitive.Value
 
@@ -84,10 +104,16 @@ SelectScrollDownButton.displayName =
 const SelectContent = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content>
->(({ className, children, position = "popper", ...props }, ref) => (
+>(({ className, children, position = "popper", ...props }, ref) => {
+  const ownRef = React.useCallback((node: HTMLDivElement | null) => {
+    ownViewportChildren(node)
+    if (typeof ref === "function") ref(node)
+    else if (ref) ref.current = node
+  }, [ref])
+  return (
   <SelectPrimitive.Portal>
     <SelectPrimitive.Content
-      ref={ref}
+      ref={ownRef}
       className={cn(
         "relative z-50 max-h-[60vh] min-w-[8rem] overflow-y-auto overflow-x-hidden rounded-md border bg-popover text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-select-content-transform-origin]",
         position === "popper" &&
@@ -110,7 +136,8 @@ const SelectContent = React.forwardRef<
       <SelectScrollDownButton />
     </SelectPrimitive.Content>
   </SelectPrimitive.Portal>
-))
+  )
+})
 SelectContent.displayName = SelectPrimitive.Content.displayName
 
 const SelectLabel = React.forwardRef<
@@ -128,9 +155,12 @@ SelectLabel.displayName = SelectPrimitive.Label.displayName
 const SelectItem = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Item>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Item>
->(({ className, children, ...props }, ref) => (
+>(({ className, children, id, ...props }, ref) => {
+  const autoId = React.useId()
+  return (
   <SelectPrimitive.Item
     ref={ref}
+    id={id ?? autoId}
     className={cn(
       "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className
@@ -144,7 +174,8 @@ const SelectItem = React.forwardRef<
     </span>
     <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
   </SelectPrimitive.Item>
-))
+  )
+})
 SelectItem.displayName = SelectPrimitive.Item.displayName
 
 const SelectSeparator = React.forwardRef<
