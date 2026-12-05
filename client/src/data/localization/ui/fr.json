@@ -167,5 +167,19 @@
   "Field 2": "Champ 2",
   "Field 3": "Champ 3",
   "calc-field-empty-hint": "Copiez un résultat du convertisseur pour remplir ce champ",
-  "calc-result-empty-hint": "Remplissez les champs 1 et 2 et choisissez un opérateur"
+  "calc-result-empty-hint": "Remplissez les champs 1 et 2 et choisissez un opérateur",
+  "op-name-multiply-units": "multiplier avec unités",
+  "op-name-divide-units": "diviser avec unités",
+  "op-name-add-units": "additionner avec unités",
+  "op-name-subtract-units": "soustraire avec unités",
+  "op-name-multiply-keep-x": "multiplier, garder l’unité de x",
+  "op-name-divide-keep-x": "diviser, garder l’unité de x",
+  "op-name-add-keep-x": "additionner, garder l’unité de x",
+  "op-name-subtract-keep-x": "soustraire, garder l’unité de x",
+  "op-name-square-units": "carré avec unités",
+  "op-name-sqrt-units": "racine carrée avec unités",
+  "op-name-multiply": "multiplier",
+  "op-name-divide": "diviser",
+  "op-name-add": "additionner",
+  "op-name-subtract": "soustraire"
 }

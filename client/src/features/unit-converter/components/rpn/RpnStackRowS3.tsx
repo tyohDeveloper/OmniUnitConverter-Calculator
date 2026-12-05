@@ -33,11 +33,11 @@ export function RpnStackRowS3({ controller, flashRpnField1, onOpButtonMouseDown 
   } = controller;
 
   type S3Button =
-    | { id: string; shiftId?: string; label: string; shiftLabel: string; op?: RpnUnaryOp; shiftOp?: RpnUnaryOp; binaryOp?: RpnBinaryOp; tooltip?: string; shiftTooltip?: string }
+    | { id: string; shiftId?: string; label: string; shiftLabel: string; nameKey?: string; shiftNameKey?: string; op?: RpnUnaryOp; shiftOp?: RpnUnaryOp; binaryOp?: RpnBinaryOp; tooltip?: string; shiftTooltip?: string }
     | { id: string; shiftId?: string; label: string; shiftLabel: string; isConstant: true; value: number; shiftValue: number; tooltip?: string; shiftTooltip?: string };
 
   const s3Buttons: S3Button[] = [
-    { id: 'square', shiftId: 'sqrt', label: 'x²ᵤ', shiftLabel: '√ᵤ', op: 'square', shiftOp: 'sqrt' },
+    { id: 'square', shiftId: 'sqrt', label: 'x²ᵤ', shiftLabel: '√ᵤ', nameKey: 'op-name-square-units', shiftNameKey: 'op-name-sqrt-units', op: 'square', shiftOp: 'sqrt' },
     { id: 'inv', shiftId: 'pow', label: '1/x', shiftLabel: 'yˣ', op: 'recip', binaryOp: 'pow' },
     { id: 'neg', shiftId: 'abs', label: '+/−', shiftLabel: 'ABS', op: 'neg', shiftOp: 'abs', tooltip: t('rpn-tooltip-negate'), shiftTooltip: t('rpn-tooltip-abs') },
     { id: 'exp', shiftId: 'ln', label: 'eˣ', shiftLabel: 'ln', op: 'exp', shiftOp: 'ln' },
@@ -74,6 +74,8 @@ export function RpnStackRowS3({ controller, flashRpnField1, onOpButtonMouseDown 
           : (hasOp && !rpnStack[3]);
         const tooltipText = shiftActive ? btn.shiftTooltip : btn.tooltip;
         const activeId = shiftActive && btn.shiftId ? btn.shiftId : btn.id;
+        const activeLabel = shiftActive ? btn.shiftLabel : btn.label;
+        const nameKey = 'nameKey' in btn ? (shiftActive ? btn.shiftNameKey : btn.nameKey) : undefined;
         const buttonEl = (
           <Button
             key={`s3-btn-${i}`}
@@ -97,8 +99,9 @@ export function RpnStackRowS3({ controller, flashRpnField1, onOpButtonMouseDown 
               setShiftActive(false);
             }}
             disabled={isDisabled}
+            aria-label={nameKey ? `${activeLabel} ${t(nameKey)}` : undefined}
           >
-            {shiftActive ? btn.shiftLabel : btn.label}
+            {activeLabel}
           </Button>
         );
         if (tooltipText) {

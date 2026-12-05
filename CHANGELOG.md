@@ -3,6 +3,25 @@
 Versions are four-part, `MAJOR.MAJORFIX.MINORFIX.SPELLING`; each part marks a kind of change and
 the notes say what the change means. Earlier releases are described in their tag messages.
 
+## [5.3.1.0] — 2026-12-04
+
+Third-part release: accessibility fixes and CI upkeep. No change to conversions, units, calculator
+results or number formats.
+
+### Changed
+
+- Operator buttons say their symbol and what they do, in every language: "×ᵤ multiply with
+  units", "× multiply, keep x unit", "√ᵤ square root with units", and "× multiply" in the simple
+  calculator (#66).
+- The converter's Copy button keeps focus after copying (#65).
+- Option lists own their options directly, so Firefox reports the real number of items. This
+  still needs confirming with Orca (#64).
+- CI actions run on Node 24 (#67).
+
+### Known issues
+
+- After switching to Arabic, Orca may read Arabic labels with the English voice (#58, deferred).
+
 ## [5.3.0.0] — 2026-12-03
 
 Second-part release: accessibility and keyboard use. No change to conversions, units, calculator

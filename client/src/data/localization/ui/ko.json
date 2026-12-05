@@ -167,5 +167,19 @@
   "Field 2": "필드 2",
   "Field 3": "필드 3",
   "calc-field-empty-hint": "변환기 결과를 복사하여 이 필드를 채우세요",
-  "calc-result-empty-hint": "필드 1과 2를 채우고 연산자를 선택하세요"
+  "calc-result-empty-hint": "필드 1과 2를 채우고 연산자를 선택하세요",
+  "op-name-multiply-units": "단위 포함 곱하기",
+  "op-name-divide-units": "단위 포함 나누기",
+  "op-name-add-units": "단위 포함 더하기",
+  "op-name-subtract-units": "단위 포함 빼기",
+  "op-name-multiply-keep-x": "곱하기, x 단위 유지",
+  "op-name-divide-keep-x": "나누기, x 단위 유지",
+  "op-name-add-keep-x": "더하기, x 단위 유지",
+  "op-name-subtract-keep-x": "빼기, x 단위 유지",
+  "op-name-square-units": "단위 포함 제곱",
+  "op-name-sqrt-units": "단위 포함 제곱근",
+  "op-name-multiply": "곱하기",
+  "op-name-divide": "나누기",
+  "op-name-add": "더하기",
+  "op-name-subtract": "빼기"
 }
