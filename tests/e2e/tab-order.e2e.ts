@@ -64,6 +64,17 @@ test.describe('Tab order', () => {
     });
   }
 
+  // #65: the converter's Copy button keeps focus after copying.
+  test('the converter Copy button keeps focus after a copy', async ({ page }) => {
+    await page.goto('/');
+    await page.getByTestId('input-value').fill('1');
+    const copy = page.getByTestId('button-copy-result');
+    await copy.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(250);
+    await expect(copy).toBeFocused();
+  });
+
   // AX-8 finding F-4 (#56): the skip link passes the category list.
   test('the skip link reaches the converter tabs in one Tab', async ({ page }) => {
     await page.goto('/');
