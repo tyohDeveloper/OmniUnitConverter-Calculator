@@ -65,7 +65,6 @@ export interface UseConverterControllerReturn {
   handleCustomSmartPasteClick: () => Promise<void>;
   handleDirectCopyAndPushToCalculator: (value: number, dims: Record<string, number>) => void;
   handleQuantityClick: (quantityName: string) => void;
-  refocusInput: () => void;
   reformatInputValue: (oldFormat: NumberFormat, newFormat: NumberFormat) => void;
 
   parseNumberWithFormat: (str: string) => number;

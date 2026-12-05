@@ -130,10 +130,6 @@ export function useConverterController(): UseConverterControllerReturn {
     directValue, directExponents, setActiveCategory, setInputValue, setActiveTab,
   });
 
-  const refocusInput = useCallback(() => {
-    setTimeout(() => { inputRef.current?.focus(); }, 100);
-  }, [inputRef]);
-
   // Conversion result effect — see useConverterResultEffect.
   useConverterResultEffect({
     inputValue, fromUnit, toUnit, activeCategory, fromPrefix, toPrefix,
@@ -222,7 +218,7 @@ export function useConverterController(): UseConverterControllerReturn {
     handleInputChange, handleInputKeyDown, handleInputBlur,
     handleConverterSmartPasteClick, handleCustomSmartPasteClick,
     handleDirectCopyAndPushToCalculator, handleQuantityClick,
-    refocusInput, reformatInputValue,
+    reformatInputValue,
 
     parseNumberWithFormat, t, translateUnitName, formatFactor, formatResultValue,
     formatDMS, formatFtIn, formatForClipboard, formatNumberWithSeparators,

@@ -34,7 +34,6 @@ export function ConverterConversionSummary({
     fromPrefix, toPrefix,
     result, precision,
     copyResult, copyConversionRatio,
-    refocusInput,
     t,
     formatResultValue, formatDMS, formatFtIn,
   } = controller;
@@ -95,7 +94,8 @@ export function ConverterConversionSummary({
       <Button
         variant="ghost"
         size="sm"
-        onClick={() => { copyResult(); refocusInput(); }}
+        onClick={copyResult}
+        data-testid="button-copy-result"
         className="text-xs hover:text-accent gap-2 border !border-border/30"
       >
         <Copy className="w-3 h-3" aria-hidden="true" />
