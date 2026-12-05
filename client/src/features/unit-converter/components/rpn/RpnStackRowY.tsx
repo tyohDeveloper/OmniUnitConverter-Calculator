@@ -32,11 +32,11 @@ export function RpnStackRowY({ controller, flashRpnField3, onOpButtonMouseDown }
     formatNumberWithSeparators, t,
   } = controller;
 
-  const yBinaryButtons: Array<{ id: string; label: string; shiftLabel: string; op: RpnBinaryOp; shiftOp: RpnBinaryOp }> = [
-    { id: 'mul', label: '×ᵤ', shiftLabel: '×', op: 'mulUnit', shiftOp: 'mul' },
-    { id: 'div', label: '÷ᵤ', shiftLabel: '÷', op: 'divUnit', shiftOp: 'div' },
-    { id: 'add', label: '+ᵤ', shiftLabel: '+', op: 'addUnit', shiftOp: 'add' },
-    { id: 'sub', label: '−ᵤ', shiftLabel: '−', op: 'subUnit', shiftOp: 'sub' },
+  const yBinaryButtons: Array<{ id: string; label: string; shiftLabel: string; nameKey: string; shiftNameKey: string; op: RpnBinaryOp; shiftOp: RpnBinaryOp }> = [
+    { id: 'mul', label: '×ᵤ', shiftLabel: '×', nameKey: 'op-name-multiply-units', shiftNameKey: 'op-name-multiply-keep-x', op: 'mulUnit', shiftOp: 'mul' },
+    { id: 'div', label: '÷ᵤ', shiftLabel: '÷', nameKey: 'op-name-divide-units', shiftNameKey: 'op-name-divide-keep-x', op: 'divUnit', shiftOp: 'div' },
+    { id: 'add', label: '+ᵤ', shiftLabel: '+', nameKey: 'op-name-add-units', shiftNameKey: 'op-name-add-keep-x', op: 'addUnit', shiftOp: 'add' },
+    { id: 'sub', label: '−ᵤ', shiftLabel: '−', nameKey: 'op-name-subtract-units', shiftNameKey: 'op-name-subtract-keep-x', op: 'subUnit', shiftOp: 'sub' },
   ];
 
   return (
@@ -101,6 +101,7 @@ export function RpnStackRowY({ controller, flashRpnField3, onOpButtonMouseDown }
             onMouseDown={onOpButtonMouseDown}
             onClick={() => { applyRpnBinary(currentOp); setShiftActive(false); }}
             disabled={isDisabled}
+            aria-label={shiftActive ? `${btn.shiftLabel} ${t(btn.shiftNameKey)}` : `${btn.label} ${t(btn.nameKey)}`}
           >
             {shiftActive ? btn.shiftLabel : btn.label}
           </Button>

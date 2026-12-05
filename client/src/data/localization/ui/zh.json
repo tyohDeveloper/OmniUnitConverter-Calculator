@@ -167,5 +167,19 @@
   "Field 2": "字段 2",
   "Field 3": "字段 3",
   "calc-field-empty-hint": "复制转换器结果以填充此字段",
-  "calc-result-empty-hint": "填写字段 1 和 2 并选择运算符"
+  "calc-result-empty-hint": "填写字段 1 和 2 并选择运算符",
+  "op-name-multiply-units": "带单位相乘",
+  "op-name-divide-units": "带单位相除",
+  "op-name-add-units": "带单位相加",
+  "op-name-subtract-units": "带单位相减",
+  "op-name-multiply-keep-x": "相乘，保留 x 的单位",
+  "op-name-divide-keep-x": "相除，保留 x 的单位",
+  "op-name-add-keep-x": "相加，保留 x 的单位",
+  "op-name-subtract-keep-x": "相减，保留 x 的单位",
+  "op-name-square-units": "带单位平方",
+  "op-name-sqrt-units": "带单位平方根",
+  "op-name-multiply": "乘",
+  "op-name-divide": "除",
+  "op-name-add": "加",
+  "op-name-subtract": "减"
 }

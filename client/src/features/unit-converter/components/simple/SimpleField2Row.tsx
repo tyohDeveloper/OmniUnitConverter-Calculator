@@ -49,19 +49,23 @@ export function SimpleField2Row({ controller, isFlashing }: SimpleField2RowProps
       }
       op1={
         <Button variant="ghost" size="sm" onClick={() => setCalcOp1('*')} disabled={!bothPresent}
-                data-testid="button-op1-multiply" className={opBtnClass(calcOp1 === '*')}>×</Button>
+                data-testid="button-op1-multiply" className={opBtnClass(calcOp1 === '*')}
+                aria-label={`× ${t('op-name-multiply')}`}>×</Button>
       }
       op2={
         <Button variant="ghost" size="sm" onClick={() => setCalcOp1('/')} disabled={!bothPresent}
-                data-testid="button-op1-divide" className={opBtnClass(calcOp1 === '/')}>/</Button>
+                data-testid="button-op1-divide" className={opBtnClass(calcOp1 === '/')}
+                aria-label={`/ ${t('op-name-divide')}`}>/</Button>
       }
       op3={
         <Button variant="ghost" size="sm" onClick={() => setCalcOp1('+')} disabled={!addSubEnabled}
-                data-testid="button-op1-add" className={opBtnClass(calcOp1 === '+')}>+</Button>
+                data-testid="button-op1-add" className={opBtnClass(calcOp1 === '+')}
+                aria-label={`+ ${t('op-name-add')}`}>+</Button>
       }
       op4={
         <Button variant="ghost" size="sm" onClick={() => setCalcOp1('-')} disabled={!addSubEnabled}
-                data-testid="button-op1-subtract" className={opBtnClass(calcOp1 === '-')}>−</Button>
+                data-testid="button-op1-subtract" className={opBtnClass(calcOp1 === '-')}
+                aria-label={`− ${t('op-name-subtract')}`}>−</Button>
       }
       clear={
         <Button

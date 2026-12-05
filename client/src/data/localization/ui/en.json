@@ -167,5 +167,19 @@
   "Field 2": "Field 2",
   "Field 3": "Field 3",
   "calc-field-empty-hint": "Copy a converter result to fill this field",
-  "calc-result-empty-hint": "Fill fields 1 and 2 and choose an operator"
+  "calc-result-empty-hint": "Fill fields 1 and 2 and choose an operator",
+  "op-name-multiply-units": "multiply with units",
+  "op-name-divide-units": "divide with units",
+  "op-name-add-units": "add with units",
+  "op-name-subtract-units": "subtract with units",
+  "op-name-multiply-keep-x": "multiply, keep x unit",
+  "op-name-divide-keep-x": "divide, keep x unit",
+  "op-name-add-keep-x": "add, keep x unit",
+  "op-name-subtract-keep-x": "subtract, keep x unit",
+  "op-name-square-units": "square with units",
+  "op-name-sqrt-units": "square root with units",
+  "op-name-multiply": "multiply",
+  "op-name-divide": "divide",
+  "op-name-add": "add",
+  "op-name-subtract": "subtract"
 }
