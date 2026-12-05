@@ -167,5 +167,19 @@
   "Field 2": "Feld 2",
   "Field 3": "Feld 3",
   "calc-field-empty-hint": "Kopieren Sie ein Ergebnis des Umrechners, um dieses Feld zu füllen",
-  "calc-result-empty-hint": "Füllen Sie die Felder 1 und 2 und wählen Sie einen Operator"
+  "calc-result-empty-hint": "Füllen Sie die Felder 1 und 2 und wählen Sie einen Operator",
+  "op-name-multiply-units": "mit Einheiten multiplizieren",
+  "op-name-divide-units": "mit Einheiten dividieren",
+  "op-name-add-units": "mit Einheiten addieren",
+  "op-name-subtract-units": "mit Einheiten subtrahieren",
+  "op-name-multiply-keep-x": "multiplizieren, Einheit von x behalten",
+  "op-name-divide-keep-x": "dividieren, Einheit von x behalten",
+  "op-name-add-keep-x": "addieren, Einheit von x behalten",
+  "op-name-subtract-keep-x": "subtrahieren, Einheit von x behalten",
+  "op-name-square-units": "mit Einheiten quadrieren",
+  "op-name-sqrt-units": "Quadratwurzel mit Einheiten",
+  "op-name-multiply": "multiplizieren",
+  "op-name-divide": "dividieren",
+  "op-name-add": "addieren",
+  "op-name-subtract": "subtrahieren"
 }

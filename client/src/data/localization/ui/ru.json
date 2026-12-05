@@ -167,5 +167,19 @@
   "Field 2": "Поле 2",
   "Field 3": "Поле 3",
   "calc-field-empty-hint": "Скопируйте результат конвертера, чтобы заполнить это поле",
-  "calc-result-empty-hint": "Заполните поля 1 и 2 и выберите оператор"
+  "calc-result-empty-hint": "Заполните поля 1 и 2 и выберите оператор",
+  "op-name-multiply-units": "умножить с единицами",
+  "op-name-divide-units": "разделить с единицами",
+  "op-name-add-units": "сложить с единицами",
+  "op-name-subtract-units": "вычесть с единицами",
+  "op-name-multiply-keep-x": "умножить, сохранить единицу x",
+  "op-name-divide-keep-x": "разделить, сохранить единицу x",
+  "op-name-add-keep-x": "сложить, сохранить единицу x",
+  "op-name-subtract-keep-x": "вычесть, сохранить единицу x",
+  "op-name-square-units": "возвести в квадрат с единицами",
+  "op-name-sqrt-units": "квадратный корень с единицами",
+  "op-name-multiply": "умножить",
+  "op-name-divide": "разделить",
+  "op-name-add": "сложить",
+  "op-name-subtract": "вычесть"
 }

@@ -167,5 +167,19 @@
   "Field 2": "Campo 2",
   "Field 3": "Campo 3",
   "calc-field-empty-hint": "Copie um resultado do conversor para preencher este campo",
-  "calc-result-empty-hint": "Preencha os campos 1 e 2 e escolha um operador"
+  "calc-result-empty-hint": "Preencha os campos 1 e 2 e escolha um operador",
+  "op-name-multiply-units": "multiplicar com unidades",
+  "op-name-divide-units": "dividir com unidades",
+  "op-name-add-units": "somar com unidades",
+  "op-name-subtract-units": "subtrair com unidades",
+  "op-name-multiply-keep-x": "multiplicar, manter a unidade de x",
+  "op-name-divide-keep-x": "dividir, manter a unidade de x",
+  "op-name-add-keep-x": "somar, manter a unidade de x",
+  "op-name-subtract-keep-x": "subtrair, manter a unidade de x",
+  "op-name-square-units": "quadrado com unidades",
+  "op-name-sqrt-units": "raiz quadrada com unidades",
+  "op-name-multiply": "multiplicar",
+  "op-name-divide": "dividir",
+  "op-name-add": "somar",
+  "op-name-subtract": "subtrair"
 }

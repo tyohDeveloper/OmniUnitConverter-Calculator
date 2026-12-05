@@ -167,5 +167,19 @@
   "Field 2": "الحقل 2",
   "Field 3": "الحقل 3",
   "calc-field-empty-hint": "انسخ نتيجة من المحوّل لملء هذا الحقل",
-  "calc-result-empty-hint": "املأ الحقلين 1 و2 واختر عملية"
+  "calc-result-empty-hint": "املأ الحقلين 1 و2 واختر عملية",
+  "op-name-multiply-units": "ضرب مع الوحدات",
+  "op-name-divide-units": "قسمة مع الوحدات",
+  "op-name-add-units": "جمع مع الوحدات",
+  "op-name-subtract-units": "طرح مع الوحدات",
+  "op-name-multiply-keep-x": "ضرب مع الإبقاء على وحدة x",
+  "op-name-divide-keep-x": "قسمة مع الإبقاء على وحدة x",
+  "op-name-add-keep-x": "جمع مع الإبقاء على وحدة x",
+  "op-name-subtract-keep-x": "طرح مع الإبقاء على وحدة x",
+  "op-name-square-units": "تربيع مع الوحدات",
+  "op-name-sqrt-units": "جذر تربيعي مع الوحدات",
+  "op-name-multiply": "ضرب",
+  "op-name-divide": "قسمة",
+  "op-name-add": "جمع",
+  "op-name-subtract": "طرح"
 }
